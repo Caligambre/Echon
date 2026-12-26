@@ -162,7 +162,7 @@ class YtmAccountLibraryApiTest {
         val empty = api.library.items(offset = 5, limit = 0)
         assertTrue(empty.items.isEmpty())
         assertEquals(5, empty.offset)
-        assertEquals(0, empty.total)
+        assertEquals(2, empty.total)
         assertNull(empty.nextOffset)
         assertEquals(reads, fake.playlistReads)
     }

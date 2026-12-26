@@ -139,7 +139,7 @@ class YtmPageLoaderTest {
         assertEquals(2, host.navigations.size)
         host.loads.emit(Ytm.HOME_URL)
         settle()
-        host.ready(page = 2)
+        host.ready(page = 1)
         settle()
         assertTrue(loader.isLoaded)
     }
@@ -157,7 +157,7 @@ class YtmPageLoaderTest {
 
         host.loads.emit(Ytm.HOME_URL)
         settle()
-        host.ready(page = 2)
+        host.ready(page = 1)
         settle()
         assertFalse(loader.isLoaded)
         assertTrue(account.bridge.ready.value)
@@ -169,7 +169,7 @@ class YtmPageLoaderTest {
 
         host.loads.emit(Ytm.HOME_URL)
         settle()
-        host.ready(page = 3)
+        host.ready(page = 2)
         settle()
         assertTrue(loader.isLoaded)
 
