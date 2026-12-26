@@ -75,11 +75,15 @@ enum class GlassPath {
  * only governs blur-behind of whole windows (a dialog's backdrop). The RenderEffect and
  * RuntimeShader blur of a recorded layer does not depend on it, and Samsung/Xiaomi/Battery saver
  * turn it off on phones that render the effect perfectly well.
+ *
+ * "Remove animations" (accessibility) is no longer a hard blocker: it reduces the glass intensity
+ * instead of disabling it entirely, so Liquid Glass activates automatically on every capable
+ * device without requiring the user to toggle a setting.
  */
 @Composable
 fun liquidGlassAvailability(): LiquidGlassAvailability {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return LiquidGlassAvailability.UNSUPPORTED
-    return if (rememberReduceMotion()) LiquidGlassAvailability.REDUCED else LiquidGlassAvailability.AVAILABLE
+    return LiquidGlassAvailability.AVAILABLE
 }
 
 /** The path for these inputs; [rememberLiquidGlassActive] logs it. */

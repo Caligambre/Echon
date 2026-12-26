@@ -28,6 +28,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material.icons.outlined.QrCode2
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -192,7 +193,7 @@ fun AlbumOptionsSheet(albumUri: String, name: String, known: com.music.spotui.da
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             QueueListRows(albumUri, known, onDismiss)
             // Liked Songs has no playlist to copy from: only the albums.
-            if (albumUri.startsWith("spotify:album:")) OptionRow(Icons.Outlined.AddCircleOutline, stringResource(R.string.lbl_add_to_playlist)) { adding = true }
+            if (albumUri.startsWith("spotify:album:")) OptionRow(Papicons.Add, stringResource(R.string.lbl_add_to_playlist)) { adding = true }
             if (albumUri.startsWith("spotify:album:")) OptionRow(Icons.Outlined.QrCode2, stringResource(R.string.lbl_share)) {
                 ShareItem.show(ShareTarget(albumUri, name, known?.ownerName.orEmpty(), known?.coverUri.orEmpty())); onDismiss()
             }

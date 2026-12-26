@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.material.icons.outlined.ArrowCircleDown
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.ErrorOutline
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -36,7 +37,7 @@ fun DownloadBadge(status: OfflineStatus?, size: Dp = 16.dp, modifier: Modifier =
             contentAlignment = Alignment.Center,
             modifier = modifier.size(size).clip(CircleShape).background(Green),
         ) {
-            Icon(Icons.Default.ArrowDownward, stringResource(R.string.lbl_downloaded_desc),
+            Icon(Papicons.Download, stringResource(R.string.lbl_downloaded_desc),
                 tint = Color.Black, modifier = Modifier.size(size * 0.7f))
         }
         OfflineStatus.Queued -> Icon(Icons.Outlined.ArrowCircleDown,
