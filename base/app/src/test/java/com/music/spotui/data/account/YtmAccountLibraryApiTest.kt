@@ -28,7 +28,7 @@ import java.io.IOException
 class YtmAccountLibraryApiTest {
     private class TestBase : MyspotiApi by NeutralApi() {
         private val platform = NeutralApi()
-        val sentinel = playlist("sentinel")
+        val sentinel = Playlist(uri = "ytmusic:playlist:sentinel", name = "sentinel", description = null, owner = "Owner sentinel", images = listOf(Image("https://img/sentinel")), trackCount = 0, ownerUri = "ytmusic:user:owner-sentinel")
         val containsCalls = ArrayList<List<String>>()
 
         override val library: Library = object : Library by platform.library {
