@@ -53,7 +53,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             moveTo(9.77051f, 4.4777f)
             cubicTo(10.9622f, 3.15367f, 13.0378f, 3.15367f, 14.2295f, 4.4777f)
             lineTo(18.7354f, 9.48356f)
@@ -73,7 +73,7 @@ object Papicons {
             cubicTo(2.40448f, 13.0258f, 3.76194f, 11.1532f, 5.26465f, 9.48356f)
             lineTo(9.77051f, 4.4777f)
             close()
-        }
+        }.buildPath()
     )
 
     /** Search: magnifying glass, used for search actions. */
@@ -83,7 +83,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             // Outer circle
             moveTo(10f, 3f)
             cubicTo(13.866f, 3f, 17f, 6.13401f, 17f, 10f)
@@ -103,7 +103,7 @@ object Papicons {
             cubicTo(12.2091f, 14f, 14f, 12.2091f, 14f, 10f)
             cubicTo(14f, 7.79086f, 12.2091f, 6f, 10f, 6f)
             close()
-        }
+        }.buildPath()
     )
 
     /** Playlist: two stacked rectangles, used for playlist navigation. */
@@ -113,7 +113,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             // Top rectangle
             moveTo(15.7998f, 4f)
             cubicTo(18.2511f, 4f, 19.4768f, 4.00025f, 20.2383f, 4.95215f)
@@ -136,7 +136,7 @@ object Papicons {
             cubicTo(16.3514f, 11.4617f, 17.0156f, 11.0743f, 17.0156f, 10.5f)
             cubicTo(17.0156f, 9.92566f, 16.3514f, 9.53831f, 15.0234f, 8.76367f)
             close()
-        }
+        }.buildPath()
     )
 
     /** Pause: two vertical bars, used for playback pause. */
@@ -146,7 +146,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             moveTo(7.5f, 3f)
             cubicTo(9.9f, 3f, 10.5f, 3.8f, 10.5f, 6.2f)
             lineTo(10.5f, 17.8f)
@@ -163,7 +163,7 @@ object Papicons {
             lineTo(13.5f, 6.2f)
             cubicTo(13.5f, 3.8f, 14.1f, 3f, 16.5f, 3f)
             close()
-        }
+        }.buildPath()
     )
 
     /** Add: rounded square with plus sign, used for add actions. */
@@ -173,7 +173,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             // Rounded square outline
             moveTo(12f, 2.99957f)
             cubicTo(12.5686f, 2.99965f, 13.111f, 3.21104f, 13.4853f, 3.58584f)
@@ -215,7 +215,7 @@ object Papicons {
             // Plus sign horizontal bar
             moveTo(7f, 12f)
             lineTo(17f, 12f)
-        }
+        }.buildPath()
     )
 
     /** Download: downward arrow with tray, used for download actions. */
@@ -225,7 +225,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             // Arrow head and shaft
             moveTo(13.483f, 10.896f)
             lineTo(13.711f, 6.237f)
@@ -261,7 +261,7 @@ object Papicons {
             lineTo(15.632f, 20.998f)
             cubicTo(16.282f, 20.998f, 18.4f, 21.063f, 18.888f, 20.949f)
             close()
-        }
+        }.buildPath()
     )
 
     /** Menu: three vertically stacked dots, used for overflow menus. */
@@ -271,7 +271,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilder().buildPath {
+        path = PathBuilder {
             moveTo(12f, 17f)
             lineTo(12f, 17f)
             cubicTo(14.4721f, 17f, 15.2628f, 17.0428f, 16.4287f, 17.085f)
@@ -283,6 +283,6 @@ object Papicons {
             cubicTo(5f, 17.3855f, 6.45743f, 17.1253f, 7.57129f, 17.085f)
             cubicTo(8.73718f, 17.0428f, 9.52788f, 17f, 12f, 17f)
             close()
-        }
+        }.buildPath()
     )
 }
