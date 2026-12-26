@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.widePressable
 import com.music.spotui.ui.theme.AppDestructive
 import com.music.spotui.ui.theme.headerTint
@@ -27,10 +28,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -192,7 +189,7 @@ fun DownloadsScreen(navController: NavController) {
                         Text(stringResource(R.string.downloads_stop_all_detail), color = AppMuted, fontSize = 12.sp)
                     }
                     Spacer(Modifier.width(12.dp))
-                    Icon(Icons.Default.Close, stringResource(R.string.downloads_stop_all_title),
+                    Icon(Papicons.Cross, stringResource(R.string.downloads_stop_all_title),
                         tint = AppText.copy(alpha = 0.7f), modifier = Modifier.size(20.dp))
                 }
             }
@@ -223,7 +220,7 @@ fun DownloadsScreen(navController: NavController) {
                     }
                     DownloadBadge(status, size = 20.dp)
                     Spacer(Modifier.width(16.dp))
-                    Icon(Icons.Default.Close, stringResource(R.string.download_cancel), tint = AppText.copy(alpha = 0.7f),
+                    Icon(Papicons.Cross, stringResource(R.string.download_cancel), tint = AppText.copy(alpha = 0.7f),
                         modifier = Modifier.size(24.dp).pressable(0.96f) { OfflineDownloader.cancel(r.trackId) })
                 }
             }
@@ -287,7 +284,7 @@ fun DownloadsScreen(navController: NavController) {
                             Text(t.artist, color = AppMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
-                    Icon(Icons.Default.MoreVert, stringResource(R.string.lbl_more), tint = AppText.copy(alpha = 0.7f),
+                    Icon(Papicons.DotsVertical, stringResource(R.string.lbl_more), tint = AppText.copy(alpha = 0.7f),
                         modifier = Modifier.size(24.dp).pressable(0.96f) { menuSong = OfflineStore.toSong(t) })
                 } }
             }
@@ -298,7 +295,7 @@ fun DownloadsScreen(navController: NavController) {
             modifier = Modifier.statusBarsPadding().padding(12.dp).widePressable { navController.navigateUp() }
                 .size(40.dp).clip(CircleShape).background(AppBackground.copy(alpha = 0.4f)),
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText)
+            Icon(Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText)
         }
     }
 }

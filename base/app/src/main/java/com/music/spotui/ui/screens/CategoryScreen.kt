@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.wideClickable
 import com.music.spotui.ui.theme.AppText
 
@@ -22,8 +23,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -71,7 +70,7 @@ fun CategoryScreen(navController: NavController, genre: String, title: String) {
                 .padding(8.dp, 12.dp, 16.dp, 8.dp)
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = Papicons.ArrowLeft,
                 contentDescription = stringResource(R.string.lbl_back),
                 tint = AppText,
                 modifier = Modifier

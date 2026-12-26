@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.shell.immersiveHazeSource
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -20,7 +21,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.rounded.NotificationsNone
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -237,7 +237,7 @@ private fun WhatsNewBell(size: androidx.compose.ui.unit.Dp, onClick: () -> Unit)
         contentAlignment = Alignment.Center,
     ) {
         androidx.compose.material3.Icon(
-            androidx.compose.material.icons.Icons.Rounded.NotificationsNone,
+            Papicons.Bell,
             contentDescription = stringResource(R.string.whats_new_title),
             tint = Immersive.Text,
             modifier = Modifier.size(size * 0.55f),

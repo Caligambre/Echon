@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.headerTint
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
@@ -31,8 +32,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -191,7 +190,7 @@ fun LocalFilesScreen(navController: NavController) {
             modifier = Modifier.statusBarsPadding().padding(12.dp).size(40.dp).clip(CircleShape)
                 .background(AppBackground.copy(alpha = 0.4f)).pressable { navController.navigateUp() },
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText)
+            Icon(Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText)
         }
     }
 }

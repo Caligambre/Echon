@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.components
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
@@ -21,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -137,7 +137,7 @@ fun ImmersivePlayShuffleButtons(
     ) {
         ImmersiveButton(
             text = stringResource(R.string.immersive_shell_play),
-            icon = Icons.Rounded.PlayArrow,
+            icon = Papicons.Play,
             onClick = onPlay,
             modifier = Modifier.weight(1f),
         )

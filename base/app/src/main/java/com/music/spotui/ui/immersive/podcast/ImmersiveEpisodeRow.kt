@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.podcast
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -15,11 +16,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -96,7 +92,7 @@ internal fun ImmersiveEpisodeRow(
                             )
                         }
                         if (finished) {
-                            Icon(Icons.Rounded.Check, contentDescription = null, tint = Immersive.Accent, modifier = Modifier.size(14.dp))
+                            Icon(Papicons.Check, contentDescription = null, tint = Immersive.Accent, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(4.dp))
                         }
                         val meta = buildString {
@@ -132,7 +128,7 @@ internal fun ImmersiveEpisodeRow(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.MoreHoriz,
+                        Papicons.DotsHorizontal,
                         contentDescription = stringResource(R.string.episode_options),
                         tint = Immersive.TextSecondary,
                         modifier = Modifier.size(22.dp),
@@ -161,7 +157,7 @@ internal fun PlayDisc(playing: Boolean, onClick: () -> Unit, modifier: Modifier 
     ) {
         Crossfade(targetState = playing, animationSpec = tween(150), label = "episode play glyph") { on ->
             Icon(
-                imageVector = if (on) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                imageVector = if (on) Papicons.Pause else Papicons.Play,
                 contentDescription = stringResource(if (on) R.string.notif_action_pause else R.string.episode_play),
                 tint = Color.White,
                 modifier = Modifier.size(24.dp),

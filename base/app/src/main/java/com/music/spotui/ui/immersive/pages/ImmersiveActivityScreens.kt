@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
@@ -25,13 +26,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.IosShare
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -201,7 +195,7 @@ fun ImmersiveLocalFilesScreen(navController: NavController) {
         subtitle = if (granted && tracks != null) pluralStringResource(R.plurals.local_files_count, n, n) else null,
         onBack = { navController.popBackStack() },
         actions = if (granted) {
-            { ImmersiveBarAction(Icons.Rounded.Folder, stringResource(R.string.local_folders_button), onClick = { choosingFolders = true }) }
+            { ImmersiveBarAction(Papicons.Folder, stringResource(R.string.local_folders_button), onClick = { choosingFolders = true }) }
         } else null,
     ) {
         when {
@@ -325,18 +319,18 @@ fun ImmersiveEpisodeScreen(navController: NavController, episodeId: String, fall
                     modifier = Modifier.fillMaxWidth().padding(vertical = 16.dp),
                 ) {
                     ImmersiveCircleButton(
-                        if (saved) Icons.Rounded.Check else Icons.Rounded.Add,
+                        if (saved) Papicons.Check else Papicons.Add,
                         stringResource(if (saved) R.string.episode_unsave else R.string.episode_save),
                         onClick = { episode?.let { SongPlayer.setSaved(it.spotifyUri, !saved) } },
                     )
                     episode?.let { EpisodeDownloadButton(it, size = 26.dp) }
-                    ImmersiveCircleButton(Icons.Rounded.IosShare, stringResource(R.string.a11y_share), onClick = { episode?.let { shareEpisode(context, it) } })
-                    ImmersiveCircleButton(Icons.Rounded.MoreHoriz, stringResource(R.string.episode_options), onClick = { menuOpen = true })
+                    ImmersiveCircleButton(Papicons.ExternalLink, stringResource(R.string.a11y_share), onClick = { episode?.let { shareEpisode(context, it) } })
+                    ImmersiveCircleButton(Papicons.DotsHorizontal, stringResource(R.string.episode_options), onClick = { menuOpen = true })
                     Spacer(Modifier.weight(1f))
                     ImmersiveButton(
                         stringResource(if (playing) R.string.notif_action_pause else R.string.episode_play),
                         onClick = { if (playing) SongPlayer.pause() else play() },
-                        icon = if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        icon = if (playing) Papicons.Pause else Papicons.Play,
                         filled = true,
                     )
                 }

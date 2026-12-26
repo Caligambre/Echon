@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.sheets
 
+import com.music.spotui.ui.icons.Papicons
 import android.content.Intent
 import android.content.res.Configuration
 import androidx.compose.foundation.background
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -258,7 +258,7 @@ private fun MeaningFooter(shown: com.music.spotui.ui.components.ShownMeaning, ur
         }
         if (url.isNotBlank()) FooterPill(
             label = stringResource(R.string.immersive_genius_read),
-            icon = { Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, tint = accent, modifier = Modifier.size(15.dp)) },
+            icon = { Icon(Papicons.ExternalLink, null, tint = accent, modifier = Modifier.size(15.dp)) },
             color = accent,
             onClick = {
                 runCatching {

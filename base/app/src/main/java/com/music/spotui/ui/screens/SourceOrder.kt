@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -10,11 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -106,10 +102,10 @@ internal fun SourceOrderList(action: Action, withAccount: Boolean, look: SourceL
 private fun MoveArrows(action: Action, id: String, i: Int, count: Int, look: SourceLook) {
     if (count < 2) return
     IconButton(onClick = { Extensions.moveSource(action, id, -1) }, enabled = i > 0, modifier = Modifier.size(34.dp)) {
-        Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.extensions_move_up), tint = if (i > 0) look.text else look.muted.copy(alpha = 0.3f))
+        Icon(Papicons.ChevronUp, stringResource(R.string.extensions_move_up), tint = if (i > 0) look.text else look.muted.copy(alpha = 0.3f))
     }
     IconButton(onClick = { Extensions.moveSource(action, id, 1) }, enabled = i < count - 1, modifier = Modifier.size(34.dp)) {
-        Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.extensions_move_down), tint = if (i < count - 1) look.text else look.muted.copy(alpha = 0.3f))
+        Icon(Papicons.ChevronDown, stringResource(R.string.extensions_move_down), tint = if (i < count - 1) look.text else look.muted.copy(alpha = 0.3f))
     }
 }
 
@@ -139,7 +135,7 @@ private fun SourceRow(
                     else -> Text(stringResource(R.string.sources_ready), style = look.line.copy(color = look.accent), maxLines = 1)
                 }
             }
-            Icon(if (open) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+            Icon(if (open) Papicons.ChevronUp else Papicons.ChevronDown,
                 stringResource(if (open) R.string.sources_details_hide else R.string.sources_details_show), tint = look.muted, modifier = Modifier.size(20.dp))
             arrows()
         }

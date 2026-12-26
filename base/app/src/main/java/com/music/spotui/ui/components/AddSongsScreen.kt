@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -28,11 +29,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -123,7 +119,7 @@ fun AddSongsScreen(page: ContextPageModel, onClose: (added: Boolean) -> Unit) {
         Column(Modifier.fillMaxSize().background(AppBackground).statusBarsPadding().navigationBarsPadding().imePadding()) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 4.dp)) {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp).clip(CircleShape).clickable(onClick = close)) {
-                    Icon(Icons.Default.Close, contentDescription = stringResource(R.string.add_songs_close), tint = AppText)
+                    Icon(Papicons.Cross, contentDescription = stringResource(R.string.add_songs_close), tint = AppText)
                 }
                 Text(stringResource(R.string.add_songs_title), color = AppText, fontSize = 17.sp, fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f).padding(start = 4.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -133,7 +129,7 @@ fun AddSongsScreen(page: ContextPageModel, onClose: (added: Boolean) -> Unit) {
                 modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth().height(44.dp)
                     .clip(RoundedCornerShape(8.dp)).background(tone(0xFF2A2A2A)).padding(horizontal = 12.dp),
             ) {
-                Icon(Icons.Default.Search, contentDescription = null, tint = AppMuted, modifier = Modifier.size(22.dp))
+                Icon(Papicons.Search, contentDescription = null, tint = AppMuted, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f)) {
                     if (query.isEmpty()) Text(stringResource(R.string.add_songs_search_hint), color = AppMuted, fontSize = 15.sp)
@@ -202,8 +198,8 @@ private fun AddSongRow(song: SongsModel, added: Boolean, onPlay: () -> Unit, onA
             }
         }
         Box(contentAlignment = Alignment.Center, modifier = Modifier.size(48.dp).clip(CircleShape).clickable(enabled = !added, onClick = onAdd)) {
-            if (added) Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.add_songs_added), tint = Green, modifier = Modifier.size(26.dp))
-            else Icon(Icons.Outlined.AddCircleOutline, contentDescription = stringResource(R.string.recommended_songs_add), tint = AppText, modifier = Modifier.size(26.dp))
+            if (added) Icon(Papicons.CheckCircle, contentDescription = stringResource(R.string.add_songs_added), tint = Green, modifier = Modifier.size(26.dp))
+            else Icon(Papicons.Plus, contentDescription = stringResource(R.string.recommended_songs_add), tint = AppText, modifier = Modifier.size(26.dp))
         }
     }
 }

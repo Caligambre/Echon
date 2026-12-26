@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -51,14 +52,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.VerifiedUser
-import androidx.compose.material.icons.rounded.Widgets
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -266,7 +263,7 @@ private fun AccountStep(onNext: () -> Unit, beforeSignIn: Boolean = false) {
                         CardTitle(com.music.spotui.ui.components.accountProviderLabel(id))
                         CardDetail(detail)
                     }
-                    if (selected) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.padding(start = 12.dp).size(26.dp))
+                    if (selected) Icon(Papicons.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.padding(start = 12.dp).size(26.dp))
                 }
                 if (selected && id == app.myspoti.api.account.AccountProviders.YTMUSIC && !ytm.signedIn) {
                     TextButton(onClick = { signingIn = true }) {
@@ -369,7 +366,7 @@ private fun IntroStep(onNext: () -> Unit) {
         SetupSubtitle(stringResource(R.string.setup_intro_subtitle), Modifier.riseIn(row++))
         Spacer(Modifier.height(8.dp))
         InfoRow(Icons.Rounded.GraphicEq, stringResource(R.string.setup_intro_spotify_title), stringResource(R.string.setup_intro_spotify_detail), Modifier.riseIn(row++))
-        InfoRow(Icons.Rounded.AutoAwesome, stringResource(R.string.setup_intro_more_title), stringResource(R.string.setup_intro_more_detail), Modifier.riseIn(row++))
+        InfoRow(Papicons.Sparkles, stringResource(R.string.setup_intro_more_title), stringResource(R.string.setup_intro_more_detail), Modifier.riseIn(row++))
         InfoRow(Icons.Rounded.Extension, stringResource(R.string.setup_intro_ext_title), stringResource(R.string.setup_intro_ext_detail), Modifier.riseIn(row++))
         Spacer(Modifier.height(12.dp))
         // Or the whole setup of another device of the user's, by its QR code (same Wi-Fi): the app
@@ -399,9 +396,9 @@ private fun ExtensionsStep(onBrowse: () -> Unit, onLater: () -> Unit) {
         SetupTitle(stringResource(R.string.setup_ext_title), Modifier.riseIn(row++))
         SetupSubtitle(stringResource(R.string.setup_ext_subtitle), Modifier.riseIn(row++))
         Spacer(Modifier.height(8.dp))
-        InfoRow(Icons.Rounded.Download, stringResource(R.string.setup_ext_download_title), stringResource(R.string.setup_ext_download_detail), Modifier.riseIn(row++))
+        InfoRow(Papicons.Download, stringResource(R.string.setup_ext_download_title), stringResource(R.string.setup_ext_download_detail), Modifier.riseIn(row++))
         InfoRow(Icons.Rounded.Headphones, stringResource(R.string.setup_ext_audio_title), stringResource(R.string.setup_ext_audio_detail), Modifier.riseIn(row++))
-        InfoRow(Icons.Rounded.Widgets, stringResource(R.string.setup_ext_more_title), stringResource(R.string.setup_ext_more_detail), Modifier.riseIn(row++))
+        InfoRow(Papicons.Grid, stringResource(R.string.setup_ext_more_title), stringResource(R.string.setup_ext_more_detail), Modifier.riseIn(row++))
         InfoRow(Icons.Rounded.VerifiedUser, stringResource(R.string.setup_ext_safe_title), stringResource(R.string.setup_ext_safe_detail), Modifier.riseIn(row++))
         SetupSubtitle(stringResource(R.string.setup_ext_where), Modifier.padding(horizontal = 4.dp).riseIn(row++), size = 13.sp)
         Spacer(Modifier.height(4.dp))
@@ -491,7 +488,7 @@ private fun SetupRow(title: String, detail: String, on: Boolean, modifier: Modif
             transitionSpec = { (scaleIn(spring(dampingRatio = 0.5f)) + fadeIn()) togetherWith (scaleOut() + fadeOut()) },
             label = "allowed",
         ) { allowed ->
-            if (allowed) Icon(Icons.Default.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.padding(start = 12.dp).size(28.dp))
+            if (allowed) Icon(Papicons.CheckCircle, contentDescription = null, tint = accent, modifier = Modifier.padding(start = 12.dp).size(28.dp))
             else TextButton(onClick = onEnable) { Text(stringResource(R.string.setup_enable), color = accent, fontWeight = FontWeight.Bold) }
         }
     }

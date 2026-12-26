@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.titleMarquee
 import com.music.spotui.ui.components.secondaryClick
 import com.music.spotui.ui.components.widePressable
@@ -13,10 +14,7 @@ import com.music.spotui.ui.components.SkeletonKind
 import com.music.spotui.ui.components.pressable
 import androidx.compose.ui.res.stringResource
 
-import androidx.compose.material.icons.filled.Check
 import kotlinx.coroutines.flow.first
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MoreVert
 import android.annotation.SuppressLint
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -43,8 +41,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -112,7 +108,7 @@ fun ArtistScreen(navController: NavController, artistName: String, artistId: Str
             is Response.Loading -> Loader(SkeletonKind.Header)
             is Response.Error -> androidx.compose.foundation.layout.Column(Modifier.fillMaxSize().statusBarsPadding()) {
                 androidx.compose.material3.Icon(
-                    androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
+                    Papicons.ArrowLeft,
                     stringResource(R.string.lbl_back), tint = AppText,
                     modifier = Modifier.pressable(0.96f) { navController.navigateUp() }.padding(16.dp).size(26.dp),
                 )
@@ -249,7 +245,7 @@ private fun ArtistOverviewContent(
                         .clip(CircleShape)
                         .background(Color.Black.copy(alpha = 0.35f)),
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = Color.White)
+                    Icon(Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = Color.White)
                 }
                 Column(
                     modifier = Modifier
@@ -268,7 +264,7 @@ private fun ArtistOverviewContent(
                             contentAlignment = Alignment.Center,
                             modifier = Modifier.size(18.dp).clip(CircleShape).background(SpotifyGreen),
                         ) {
-                            Icon(Icons.Default.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(13.dp))
+                            Icon(Papicons.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(13.dp))
                         }
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.verified_artist), color = AppText, fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -339,7 +335,7 @@ private fun ArtistOverviewContent(
                     // B27: this ⋮ had neither `clickable` nor `onClick` — the artist menu is
                     // opened with the same pressable feedback as the row's other buttons.
                     if (onSpotify) Icon(
-                        Icons.Default.MoreVert,
+                        Papicons.DotsVertical,
                         contentDescription = stringResource(R.string.lbl_more),
                         tint = AppText.copy(alpha = 0.7f),
                         modifier = Modifier
@@ -400,7 +396,7 @@ private fun ArtistOverviewContent(
                         modifier = Modifier.size(52.dp).clip(RoundedCornerShape(4.dp))
                             .background(Brush.linearGradient(listOf(Color(0xFF450AF5), Color(0xFF8E8EE5), Color(0xFFC4EFD9)))),
                     ) {
-                        androidx.compose.material3.Icon(Icons.Default.Favorite, contentDescription = null, tint = AppText, modifier = Modifier.size(22.dp))
+                        androidx.compose.material3.Icon(Papicons.Heart, contentDescription = null, tint = AppText, modifier = Modifier.size(22.dp))
                     }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
@@ -567,7 +563,7 @@ private fun ArtistOverviewContent(
                 .padding(horizontal = 12.dp),
         ) {
             Icon(
-                Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = AppText,
+                Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = AppText,
                 modifier = Modifier.wideClickable(horizontal = 12.dp, vertical = 15.dp) { navController.navigateUp() }.size(26.dp),
             )
             Text(
@@ -639,7 +635,7 @@ private fun PopularTrackRow(
             Spacer(Modifier.width(16.dp))
         }
         Icon(
-            Icons.Default.MoreVert,
+            Papicons.DotsVertical,
             contentDescription = stringResource(R.string.lbl_more),
             tint = AppText.copy(alpha = 0.7f),
             modifier = Modifier.pressable(0.96f) { onMore() }
@@ -806,7 +802,7 @@ fun ArtistReleasesScreen(navController: NavController, artistName: String, artis
                         .padding(16.dp, 12.dp, 16.dp, 12.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        imageVector = Papicons.ArrowLeft,
                         contentDescription = "",
                         tint = AppText,
                         modifier = Modifier.widePressable(horizontal = 16.dp, vertical = 12.dp, pressedScale = 0.96f) { navController.navigateUp() }

@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.sheets.ImmersiveAlertDialog
 import com.music.spotui.ui.immersive.sheets.ImmersiveGlassSheet
 import androidx.compose.animation.animateColorAsState
@@ -35,8 +36,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.DeleteOutline
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -166,7 +165,7 @@ internal fun ImmersiveSwipeToRemove(key: Any, onRemove: () -> Unit, content: @Co
                     .background(if (armed) Immersive.Destructive else Immersive.Destructive.copy(alpha = 0.6f)),
             ) {
                 Icon(
-                    Icons.Rounded.DeleteOutline,
+                    Papicons.Trash,
                     contentDescription = stringResource(R.string.lbl_download_remove),
                     tint = Color.White,
                     modifier = Modifier.padding(horizontal = 24.dp).size(26.dp),

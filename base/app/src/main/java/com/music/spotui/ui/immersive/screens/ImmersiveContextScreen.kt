@@ -4,6 +4,7 @@
  */
 package com.music.spotui.ui.immersive.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.shell.immersiveGlassSurface
 import com.music.spotui.ui.immersive.sheets.ImmersiveAlertDialog
 import android.widget.Toast
@@ -26,8 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.outlined.Group
-import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.music.spotui.ui.immersive.motion.immersiveItemPlacement
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -35,22 +34,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.DragHandle
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SwapVert
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -501,7 +487,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     modifier = Modifier.padding(horizontal = Immersive.Gutter, vertical = 6.dp).fillMaxWidth()
                         .clip(RoundedCornerShape(12.dp)).background(Immersive.Raised).padding(12.dp),
                 ) {
-                    Icon(androidx.compose.material.icons.Icons.Outlined.Group, contentDescription = null, tint = Immersive.TextSecondary, modifier = Modifier.size(20.dp))
+                    Icon(Papicons.Users, contentDescription = null, tint = Immersive.TextSecondary, modifier = Modifier.size(20.dp))
                     Text(
                         stringResource(R.string.playlist_collab_locked, p.ownerName.ifBlank { stringResource(R.string.playlist_collab_owner) }),
                         style = Immersive.Caption.copy(color = Immersive.TextSecondary),
@@ -588,7 +574,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                             onClick = { LocalPlayer.play(additions.map { it.toTrack() }, index, context = p.name) },
                             trailing = {
                                 Icon(
-                                    Icons.Rounded.Close,
+                                    Papicons.Cross,
                                     contentDescription = stringResource(R.string.immersive_detail_remove_local),
                                     tint = Immersive.TextSecondary,
                                     modifier = Modifier
@@ -629,7 +615,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
             actions = if (hasActions) {
                 {
                     if (findable && all.isNotEmpty()) ImmersiveBarAction(
-                        icon = Icons.Rounded.Search,
+                        icon = Papicons.Search,
                         contentDescription = stringResource(R.string.immersive_detail_find),
                         onClick = { finding = !finding },
                         tint = if (finding) Immersive.Accent else Immersive.Text,
@@ -650,7 +636,7 @@ private fun ImmersiveContextContent(navController: NavController, vm: ContextVie
                     }
                     if (!com.music.spotui.data.catalog.CatalogRuntime.isCatalogUri(p.uri) &&
                         (p.type == "playlist" || p.type == "album" || p.type == "liked" || p.type == "liked-artist")) ImmersiveBarAction(
-                        icon = Icons.Rounded.MoreHoriz,
+                        icon = Papicons.DotsHorizontal,
                         contentDescription = stringResource(R.string.lbl_more),
                         onClick = { if (p.type == "playlist") playlistMenu = true else albumMenu = true },
                     )
@@ -715,7 +701,7 @@ private fun ContextHeader(
                 url = p.coverUri,
                 modifier = Modifier.matchParentSize(),
                 shape = SleeveShape,
-                placeholderIcon = if (p.type == "album") Icons.Rounded.Album else Icons.Rounded.QueueMusic,
+                placeholderIcon = if (p.type == "album") Icons.Rounded.Album else Papicons.Playlist,
             )
         }
         Spacer(Modifier.height(20.dp))
@@ -817,13 +803,13 @@ private fun ContextHeader(
             ) {
                 ImmersiveButton(
                     text = stringResource(if (thisPlaying) R.string.immersive_detail_pause else R.string.immersive_shell_play),
-                    icon = if (thisPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    icon = if (thisPlaying) Papicons.Pause else Papicons.Play,
                     onClick = onPlay,
                     modifier = Modifier.weight(1f, fill = false).widthIn(max = 240.dp).fillMaxWidth(),
                 )
                 ImmersiveButton(
                     text = stringResource(R.string.immersive_shell_shuffle),
-                    icon = if (shuffled && smart) Icons.Rounded.AutoAwesome else Icons.Rounded.Shuffle,
+                    icon = if (shuffled && smart) Papicons.Sparkles else Icons.Rounded.Shuffle,
                     onClick = onShuffle,
                     // Lit while this list plays shuffled (or smart-shuffled): a tap then plays another random song.
                     filled = shuffled,
@@ -835,7 +821,7 @@ private fun ContextHeader(
             val onSpotify = !com.music.spotui.data.catalog.CatalogRuntime.isCatalogUri(p.uri)
             if (onSpotify) Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (p.type != "liked") ImmersiveCircleButton(
-                    icon = if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    icon = if (saved) Papicons.Heart else Papicons.Heart,
                     contentDescription = stringResource(if (saved) R.string.immersive_detail_unsave else R.string.immersive_detail_save),
                     onClick = onToggleSaved,
                     tint = if (saved) Immersive.Accent else Immersive.Text,
@@ -861,7 +847,7 @@ private fun ContextHeader(
                     }
                 }
                 if (SmartShuffle.canPlay(p.uri)) ImmersiveCircleButton(
-                    icon = Icons.Rounded.AutoAwesome,
+                    icon = Papicons.Sparkles,
                     contentDescription = stringResource(R.string.smart_shuffle_title),
                     onClick = onToggleSmart,
                     tint = if (smart) Immersive.Accent else Immersive.Text,
@@ -887,7 +873,7 @@ private fun LikedSleeve(modifier: Modifier) {
             .clip(SleeveShape)
             .background(Brush.linearGradient(listOf(Color(0xFF450AF5), Color(0xFF8E8EE5), Color(0xFFC4EFD9)))),
     ) {
-        Icon(Icons.Rounded.Favorite, contentDescription = null, tint = Color.White, modifier = Modifier.fillMaxSize(0.4f))
+        Icon(Papicons.Heart, contentDescription = null, tint = Color.White, modifier = Modifier.fillMaxSize(0.4f))
     }
 }
 
@@ -909,7 +895,7 @@ private fun DownloadCircle(downloaded: Int, total: Int, busy: Boolean, kept: Boo
     ) {
         when {
             all -> Icon(
-                Icons.Rounded.DeleteOutline, stringResource(R.string.lbl_download_remove),
+                Papicons.Trash, stringResource(R.string.lbl_download_remove),
                 tint = Immersive.Accent, modifier = Modifier.size(22.dp),
             )
             busy -> if (total > 0) CircularProgressIndicator(
@@ -918,7 +904,7 @@ private fun DownloadCircle(downloaded: Int, total: Int, busy: Boolean, kept: Boo
                 strokeWidth = 2.dp, modifier = Modifier.size(22.dp),
             ) else CircularProgressIndicator(color = Immersive.Accent, strokeWidth = 2.dp, modifier = Modifier.size(22.dp))
             else -> Icon(
-                Icons.Rounded.Download, stringResource(R.string.lbl_download),
+                Papicons.Download, stringResource(R.string.lbl_download),
                 tint = Immersive.Text, modifier = Modifier.size(22.dp),
             )
         }
@@ -945,7 +931,7 @@ private fun SortMenu(open: Boolean, sort: TrackOrder, onDismiss: () -> Unit, onS
                 trailingIcon = if (option == sort.sort) {
                     {
                         Icon(
-                            if (sort.reversed) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                            if (sort.reversed) Papicons.ArrowUp else Papicons.ArrowDown,
                             contentDescription = null, tint = Immersive.Accent, modifier = Modifier.size(18.dp),
                         )
                     }
@@ -1022,7 +1008,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.immersiveRecommended(
             modifier = immersiveItemPlacement(),
             trailing = {
                 Icon(
-                    androidx.compose.material.icons.Icons.Outlined.AddCircleOutline,
+                    Papicons.Plus,
                     contentDescription = stringResource(R.string.recommended_songs_add),
                     tint = Immersive.Text,
                     modifier = Modifier

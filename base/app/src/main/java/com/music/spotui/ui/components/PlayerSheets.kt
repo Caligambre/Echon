@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -15,12 +16,10 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.background
 import androidx.compose.material.icons.filled.DragHandle
 import androidx.compose.material.icons.filled.Cast
-import androidx.compose.material.icons.filled.Delete
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.collectAsState
-import androidx.compose.material.icons.filled.RemoveCircleOutline
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.zIndex
@@ -47,17 +46,11 @@ import androidx.compose.material.icons.filled.Headphones
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Computer
 import androidx.compose.material.icons.filled.Equalizer
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
 import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material.icons.outlined.Timer
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -125,7 +118,7 @@ fun activeDeviceIcon(): ImageVector {
     if (com.music.spotui.cast.CastPlayback.device.value != null) return Icons.Default.Cast
     SongPlayer.activeDevice.value?.let { return deviceIcon(it.type) }
     return when (rememberAudioRoute().kind) {
-        AudioRoute.Kind.SPEAKER -> Icons.Default.Smartphone
+        AudioRoute.Kind.SPEAKER -> Papicons.Phone
         AudioRoute.Kind.BLUETOOTH -> Icons.Default.Bluetooth
         AudioRoute.Kind.WIRED -> Icons.Default.Headphones
     }
@@ -165,7 +158,7 @@ fun playingExtensionName(): String? {
 }
 
 private fun deviceIcon(type: String): ImageVector = when (type.uppercase()) {
-    "SMARTPHONE", "TABLET" -> Icons.Default.Smartphone
+    "SMARTPHONE", "TABLET" -> Papicons.Phone
     "SPEAKER", "AVR", "STB", "AUDIO_DONGLE", "CAST_AUDIO" -> Icons.Default.Speaker
     "TV", "CAST_VIDEO", "GAME_CONSOLE" -> Icons.Default.Tv
     else -> Icons.Default.Computer
@@ -215,7 +208,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
                         com.music.spotui.cast.CastPlayback.device.value != null -> Icons.Default.Cast
                         remote != null -> deviceIcon(remote.type)
                         headphones -> Icons.Default.Headphones
-                        else -> Icons.Default.Smartphone
+                        else -> Papicons.Phone
                     },
                     contentDescription = null, tint = Green, modifier = Modifier.padding(start = 12.dp).size(40.dp),
                 )
@@ -224,7 +217,7 @@ fun DevicesSheet(onDismiss: () -> Unit) {
             val list = devices
             val self = list?.firstOrNull { it.isSelf }
             // This phone's speaker: from headphones (the system's output picker), or back from a Connect device.
-            if (remote != null || headphones) DeviceRow(Icons.Default.Smartphone, stringResource(R.string.lbl_this_phone), null) {
+            if (remote != null || headphones) DeviceRow(Papicons.Phone, stringResource(R.string.lbl_this_phone), null) {
                 if (remote != null) self?.let { SongPlayer.transferTo(it) } else AudioRoute.pickOutput(context)
                 onDismiss()
             }
@@ -432,7 +425,7 @@ fun QueueSheet(contextName: String, onDismiss: () -> Unit) {
                                     .clickable { if (playing) SongPlayer.pause() else SongPlayer.play() },
                             ) {
                                 Icon(
-                                    if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+                                    if (playing) Papicons.Pause else Papicons.Play,
                                     contentDescription = if (playing) stringResource(R.string.lbl_pause) else stringResource(R.string.lbl_play),
                                     tint = com.music.spotui.ui.theme.AppBackground, modifier = Modifier.size(22.dp),
                                 )
@@ -453,7 +446,7 @@ fun QueueSheet(contextName: String, onDismiss: () -> Unit) {
                 QueueAction(when (mode) { 2 -> Icons.Default.RepeatOne; 3 -> RepeatIcons.once; else -> Icons.Default.Repeat }, stringResource(R.string.lbl_repeat), mode != 0, Modifier.weight(1f)) {
                     SongPlayer.cycleRepeat()
                 }
-                QueueAction(Icons.Outlined.Timer, stringResource(R.string.lbl_sleep_timer_desc), SongPlayer.sleepEndsAt.value != null, Modifier.weight(1f)) {
+                QueueAction(Papicons.Clock, stringResource(R.string.lbl_sleep_timer_desc), SongPlayer.sleepEndsAt.value != null, Modifier.weight(1f)) {
                     showTimer = true
                 }
             }
@@ -762,7 +755,7 @@ private fun QueueList(
                         }) {
                             QueueSheetRow(item.song, current = false, leading = {
                                 if (editing) Icon(
-                                    Icons.Default.RemoveCircleOutline,
+                                    Papicons.Minus,
                                     contentDescription = stringResource(R.string.lbl_remove),
                                     tint = AppText.copy(alpha = 0.8f),
                                     modifier = Modifier
@@ -823,7 +816,7 @@ private fun SwipeLeftToRemove(enabled: Boolean, onRemove: () -> Unit, content: @
             contentAlignment = Alignment.CenterEnd,
             modifier = Modifier.matchParentSize().background(if (armed) Color(0xFFE22134) else Color(0xFF7A1F1F)),
         ) {
-            Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.lbl_remove), tint = AppText, modifier = Modifier.padding(end = 24.dp).size(24.dp))
+            Icon(Papicons.Trash, contentDescription = stringResource(R.string.lbl_remove), tint = AppText, modifier = Modifier.padding(end = 24.dp).size(24.dp))
         }
         Box(
             modifier = Modifier
@@ -899,13 +892,13 @@ private fun QueueSheetRow(
             }
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
                 // Mixed in by smart shuffle: marked, as in the official app, not taken for one of the playlist's songs.
-                if (rec) { Icon(Icons.Outlined.AutoAwesome, contentDescription = stringResource(R.string.smart_shuffle_recommended), tint = Green, modifier = Modifier.size(14.dp)); Spacer(Modifier.width(4.dp)) }
+                if (rec) { Icon(Papicons.Sparkles, contentDescription = stringResource(R.string.smart_shuffle_recommended), tint = Green, modifier = Modifier.size(14.dp)); Spacer(Modifier.width(4.dp)) }
                 if (song.explicit) { ExplicitBadge(); Spacer(Modifier.width(6.dp)) }
                 Text(song.singer, color = AppText.copy(alpha = 0.7f), fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (rec) Icon(
-            Icons.Outlined.AddCircleOutline,
+            Papicons.Plus,
             contentDescription = stringResource(R.string.smart_shuffle_add),
             tint = AppText,
             modifier = Modifier.padding(end = 12.dp).size(26.dp).clip(CircleShape).clickable { com.music.spotui.ui.screens.SmartShuffle.keep(context, song) },

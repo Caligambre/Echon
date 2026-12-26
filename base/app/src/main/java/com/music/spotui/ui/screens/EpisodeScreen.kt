@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.wideClickable
 import com.music.spotui.ui.theme.headerTint
 import com.music.spotui.ui.theme.AppText
@@ -23,12 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
-import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -129,7 +124,7 @@ fun EpisodeScreen(navController: NavController, episodeId: String, fallbackName:
                             .clip(CircleShape)
                             .background(Color.Black.copy(alpha = 0.35f)),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = Color.White)
+                        Icon(Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = Color.White)
                     }
                     GlideImage(
                         model = episode?.coverUri,
@@ -197,14 +192,14 @@ fun EpisodeScreen(navController: NavController, episodeId: String, fallbackName:
                         }
                         episode?.let { EpisodeDownloadButton(it, size = 26.dp) }
                         Icon(
-                            Icons.Default.Share,
+                            Papicons.ExternalLink,
                             contentDescription = stringResource(R.string.a11y_share),
                             tint = AppText.copy(alpha = 0.85f),
                             modifier = Modifier.size(26.dp).pressable(0.9f) { episode?.let { shareEpisode(context, it) } },
                         )
                         Spacer(Modifier.width(20.dp))
                         Icon(
-                            Icons.Default.MoreVert,
+                            Papicons.DotsVertical,
                             contentDescription = stringResource(R.string.episode_options),
                             tint = AppText.copy(alpha = 0.85f),
                             modifier = Modifier.size(26.dp).pressable(0.9f) { menuOpen = true },
@@ -291,11 +286,11 @@ private fun SaveEpisodeButton(saved: Boolean, onClick: () -> Unit) {
                 .background(AppAccent)
                 .pressable(0.9f, onClick = onClick),
         ) {
-            Icon(Icons.Default.Check, contentDescription = stringResource(R.string.episode_unsave), tint = Color.Black, modifier = Modifier.size(17.dp))
+            Icon(Papicons.Check, contentDescription = stringResource(R.string.episode_unsave), tint = Color.Black, modifier = Modifier.size(17.dp))
         }
     } else {
         Icon(
-            Icons.Outlined.Add,
+            Papicons.Add,
             contentDescription = stringResource(R.string.episode_save),
             tint = AppText.copy(alpha = 0.85f),
             modifier = Modifier.size(28.dp).pressable(0.9f, onClick = onClick),

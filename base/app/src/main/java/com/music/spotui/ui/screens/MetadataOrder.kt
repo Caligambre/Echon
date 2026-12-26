@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -8,9 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Switch
@@ -71,10 +69,10 @@ internal fun MetadataOrderList(look: SourceLook, rowPadding: Modifier = Modifier
                     modifier = Modifier.semantics { contentDescription = label },
                 )
                 IconButton(onClick = { MetadataPref.move(ctx, id, -1) }, enabled = i > 0, modifier = Modifier.size(34.dp)) {
-                    Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.extensions_move_up), tint = if (i > 0) look.text else look.muted.copy(alpha = 0.3f))
+                    Icon(Papicons.ChevronUp, stringResource(R.string.extensions_move_up), tint = if (i > 0) look.text else look.muted.copy(alpha = 0.3f))
                 }
                 IconButton(onClick = { MetadataPref.move(ctx, id, 1) }, enabled = i < order.lastIndex, modifier = Modifier.size(34.dp)) {
-                    Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.extensions_move_down), tint = if (i < order.lastIndex) look.text else look.muted.copy(alpha = 0.3f))
+                    Icon(Papicons.ChevronDown, stringResource(R.string.extensions_move_down), tint = if (i < order.lastIndex) look.text else look.muted.copy(alpha = 0.3f))
                 }
             }
         }

@@ -1,12 +1,10 @@
 package com.music.spotui.radio.ui
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -101,7 +99,7 @@ private fun StationRow(station: RadioStation) {
         playing = current && com.music.spotui.di.Graph.currentSongState.playingState.value,
         trailing = {
             Icon(
-                if (fav) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                if (fav) Papicons.Heart else Papicons.Heart,
                 contentDescription = stringResource(if (fav) R.string.live_radio_unfavorite else R.string.live_radio_favorite),
                 tint = if (fav) Immersive.Accent else Immersive.TextSecondary,
                 modifier = Modifier

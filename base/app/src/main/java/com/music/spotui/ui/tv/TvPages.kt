@@ -3,6 +3,7 @@
 // Parts adapted from Android's JetStream sample (https://github.com/android/tv-samples), Copyright 2023 Google LLC, Apache License 2.0.
 package com.music.spotui.ui.tv
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -36,8 +37,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.Computer
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material3.Icon
@@ -141,7 +140,7 @@ internal fun TvArtistPage(o: ArtistOverviewModel, onOpen: (TvPage) -> Unit, onPl
                                     color = Color.White.copy(alpha = 0.7f))
                             }
                             Row(Modifier.padding(top = TvSpace.default)) {
-                                if (o.topTracks.isNotEmpty()) TvPillButton(Icons.Default.PlayArrow, stringResource(R.string.immersive_player_play), filled = true,
+                                if (o.topTracks.isNotEmpty()) TvPillButton(Papicons.Play, stringResource(R.string.immersive_player_play), filled = true,
                                     modifier = Modifier.focusRequester(playFocus)) { onPlayTrack(0) }
                             }
                         }
@@ -299,7 +298,7 @@ private fun TvDeviceRow(d: SongPlayer.ConnectDevice, playing: Boolean, modifier:
 
 private fun deviceIcon(type: String) = when (type.uppercase()) {
     "TV", "CAST_VIDEO", "GAME_CONSOLE" -> Icons.Default.Tv
-    "SMARTPHONE", "TABLET" -> Icons.Default.Smartphone
+    "SMARTPHONE", "TABLET" -> Papicons.Phone
     "COMPUTER" -> Icons.Default.Computer
     "CAST_AUDIO" -> Icons.Default.Cast
     else -> Icons.Default.Speaker

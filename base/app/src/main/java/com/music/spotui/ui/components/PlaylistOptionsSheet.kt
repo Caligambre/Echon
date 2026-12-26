@@ -1,6 +1,6 @@
 package com.music.spotui.ui.components
 
-import androidx.compose.material.icons.outlined.ContentCopy
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppDestructive
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
@@ -28,19 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
-import androidx.compose.material.icons.automirrored.outlined.QueueMusic
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.GroupRemove
-import androidx.compose.material.icons.outlined.PersonRemove
 import androidx.compose.material.icons.outlined.PersonAdd
-import androidx.compose.material.icons.outlined.QrCode2
-import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
@@ -167,11 +155,11 @@ fun PlaylistOptionsSheet(
             // The whole playlist into the queue, in its order (a long one is read to its end first).
             QueueListRows(page.uri, page, onDismiss)
             // Every song of this playlist into another one of yours (Web Player: "Add playlist to other playlist").
-            if (page.uri.startsWith("spotify:playlist:")) OptionRow(Icons.Outlined.AddCircleOutline, stringResource(R.string.add_playlist_to_playlist)) { mergingInto = true }
+            if (page.uri.startsWith("spotify:playlist:")) OptionRow(Papicons.Plus, stringResource(R.string.add_playlist_to_playlist)) { mergingInto = true }
             if (page.isBlend) {
                 // A Blend is Spotify's: renamed, shared and left through its own service.
-                OptionRow(Icons.Outlined.Edit, stringResource(R.string.blend_rename)) { renamingBlend = true }
-                OptionRow(Icons.Outlined.Share, stringResource(R.string.blend_invite_more)) {
+                OptionRow(Papicons.Pen, stringResource(R.string.blend_rename)) { renamingBlend = true }
+                OptionRow(Papicons.ExternalLink, stringResource(R.string.blend_invite_more)) {
                     scope.launch {
                         val link = BlendInfo.recent[page.uri]?.group?.link
                             ?: runCatching { MyspotiRuntime.api.blends.group(page.uri).link }.getOrNull()
@@ -179,10 +167,10 @@ fun PlaylistOptionsSheet(
                         else { BlendInfo.share(context, link); onDismiss() }
                     }
                 }
-                OptionRow(Icons.AutoMirrored.Outlined.Logout, stringResource(R.string.blend_quit)) { leavingBlend = true }
+                OptionRow(Papicons.Logout, stringResource(R.string.blend_quit)) { leavingBlend = true }
             } else if (mine) {
-                onAddSongs?.let { add -> OptionRow(Icons.Outlined.AddCircleOutline, stringResource(R.string.add_songs_title)) { onDismiss(); add() } }
-                OptionRow(Icons.Outlined.Edit, stringResource(R.string.playlist_edit_details)) { editing = true }
+                onAddSongs?.let { add -> OptionRow(Papicons.Plus, stringResource(R.string.add_songs_title)) { onDismiss(); add() } }
+                OptionRow(Papicons.Pen, stringResource(R.string.playlist_edit_details)) { editing = true }
                 // Collaborative is not enough: only those who open its invitation link can add songs
                 // (a plain link only shows it). Inviting makes it collaborative, as in the official app.
                 OptionRow(Icons.Outlined.PersonAdd, stringResource(R.string.playlist_invite_collaborators)) {
@@ -196,7 +184,7 @@ fun PlaylistOptionsSheet(
                         onDismiss()
                     }
                 }
-                OptionRow(Icons.Outlined.QrCode2, stringResource(R.string.lbl_share), onClick = share)
+                OptionRow(Papicons.QrCode, stringResource(R.string.lbl_share), onClick = share)
                 // Who sees it: one action naming what it does next (not three choices to read).
                 val a = access
                 fun change(target: PlaylistAccess, said: Int) {
@@ -204,28 +192,28 @@ fun PlaylistOptionsSheet(
                     android.widget.Toast.makeText(context, said, android.widget.Toast.LENGTH_SHORT).show()
                 }
                 when (a) {
-                    null -> OptionRow(Icons.Outlined.Lock, stringResource(R.string.playlist_access_title), enabled = false) {}
-                    PlaylistAccess.PRIVATE -> OptionRow(Icons.Outlined.Public, stringResource(R.string.playlist_make_public)) { change(PlaylistAccess.PUBLIC, R.string.playlist_now_public) }
-                    PlaylistAccess.COLLABORATIVE -> OptionRow(Icons.Outlined.GroupRemove, stringResource(R.string.playlist_stop_collab)) { stoppingCollab = true }
-                    else -> OptionRow(Icons.Outlined.Lock, stringResource(R.string.playlist_make_private)) { change(PlaylistAccess.PRIVATE, R.string.playlist_now_private) }
+                    null -> OptionRow(Papicons.Lock, stringResource(R.string.playlist_access_title), enabled = false) {}
+                    PlaylistAccess.PRIVATE -> OptionRow(Papicons.Globe, stringResource(R.string.playlist_make_public)) { change(PlaylistAccess.PUBLIC, R.string.playlist_now_public) }
+                    PlaylistAccess.COLLABORATIVE -> OptionRow(Papicons.UserCross, stringResource(R.string.playlist_stop_collab)) { stoppingCollab = true }
+                    else -> OptionRow(Papicons.Lock, stringResource(R.string.playlist_make_private)) { change(PlaylistAccess.PRIVATE, R.string.playlist_now_private) }
                 }
                 // Only a playlist others may see can be listed on the profile.
                 if (a != null && a != PlaylistAccess.PRIVATE && published != null) {
                     val on = published == true
-                    OptionRow(if (on) Icons.Outlined.PersonRemove else Icons.Outlined.Person,
+                    OptionRow(if (on) Papicons.UserCross else Papicons.User,
                         stringResource(if (on) R.string.playlist_remove_profile else R.string.playlist_add_profile)) {
                         setPublished(!on)
                         android.widget.Toast.makeText(context, if (on) R.string.playlist_now_off_profile else R.string.playlist_now_on_profile, android.widget.Toast.LENGTH_SHORT).show()
                     }
                 }
-                OptionRow(Icons.Outlined.Delete, stringResource(R.string.local_delete_playlist)) { deleting = true }
+                OptionRow(Papicons.Trash, stringResource(R.string.local_delete_playlist)) { deleting = true }
             } else {
-                OptionRow(Icons.Outlined.QrCode2, stringResource(R.string.lbl_share), onClick = share)
+                OptionRow(Papicons.QrCode, stringResource(R.string.lbl_share), onClick = share)
                 // The Web Player offers it only where canCancelMembership is true (a collaborator, not the owner).
-                if (page.canLeave) OptionRow(Icons.AutoMirrored.Outlined.Logout, stringResource(R.string.playlist_leave)) { leavingPlaylist = true }
+                if (page.canLeave) OptionRow(Papicons.Logout, stringResource(R.string.playlist_leave)) { leavingPlaylist = true }
             }
             if (!mine && !page.isBlend && page.ownerUri.startsWith("spotify:user:")) {
-                OptionRow(Icons.Outlined.Person, stringResource(R.string.go_to_profile)) {
+                OptionRow(Papicons.User, stringResource(R.string.go_to_profile)) {
                     onDismiss(); onProfile(page.ownerUri.substringAfterLast(':'))
                 }
             }
@@ -450,7 +438,7 @@ internal fun QueueListRows(uri: String, known: ContextPageModel?, onDismiss: () 
         com.music.spotui.di.CollectionQueue.queue(uri, next = true, known = known)
         onDismiss()
     }
-    OptionRow(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.lbl_queue_add)) {
+    OptionRow(Papicons.Playlist, stringResource(R.string.lbl_queue_add)) {
         com.music.spotui.di.CollectionQueue.queue(uri, next = false, known = known)
         onDismiss()
     }

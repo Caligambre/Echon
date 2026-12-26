@@ -1,5 +1,6 @@
 package com.music.spotui.extensions
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -18,59 +19,27 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ManageSearch
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Abc
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Album
 import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Fingerprint
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.LibraryAdd
 import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Lyrics
 import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Notifications
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Public
 import androidx.compose.material.icons.rounded.Radio
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.Save
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.SmartButton
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.Web
 import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -139,25 +108,25 @@ private fun shielded(): Boolean = SurfaceGuard.app.state.collectAsState().value.
 // ── Icons and labels ──
 
 fun actionIcon(a: Action?): ImageVector = when (a) {
-    Action.PLAYBACK_CONTROL -> Icons.Rounded.PlayCircle
+    Action.PLAYBACK_CONTROL -> Papicons.Play
     Action.PLAYBACK_EVENTS -> Icons.Rounded.GraphicEq
     Action.LYRICS_PROVIDE -> Icons.Rounded.Lyrics
-    Action.LYRICS_ROMANIZE -> Icons.Rounded.Abc
-    Action.TRACKINFO_PROVIDE -> Icons.Rounded.Info
+    Action.LYRICS_ROMANIZE -> Papicons.Font
+    Action.TRACKINFO_PROVIDE -> Papicons.Info
     Action.AUDIO_SOURCE -> Icons.Rounded.Headphones
-    Action.DOWNLOAD_SOURCE -> Icons.Rounded.Download
-    Action.HOME_SECTIONS -> Icons.Rounded.Dashboard
-    Action.SEARCH_PROVIDE -> Icons.AutoMirrored.Rounded.ManageSearch
-    Action.MENU_ITEMS -> Icons.Rounded.MoreHoriz
+    Action.DOWNLOAD_SOURCE -> Papicons.Download
+    Action.HOME_SECTIONS -> Papicons.Grid
+    Action.SEARCH_PROVIDE -> Papicons.Search
+    Action.MENU_ITEMS -> Papicons.DotsHorizontal
     Action.PLAYER_BUTTONS -> Icons.Rounded.SmartButton
     Action.SETTINGS_PAGE -> Icons.Rounded.Tune
-    Action.NOTIFY -> Icons.Rounded.Notifications
-    Action.NETWORK -> Icons.Rounded.Public
-    Action.WEBVIEW_PAGE -> Icons.Rounded.Web
+    Action.NOTIFY -> Papicons.Bell
+    Action.NETWORK -> Papicons.Globe
+    Action.WEBVIEW_PAGE -> Papicons.Globe
     Action.WEBVIEW_AUTH -> Icons.Rounded.Key
     Action.STORAGE -> Icons.Rounded.Save
     Action.ATTEST -> Icons.Rounded.Fingerprint
-    Action.UI_STYLE -> Icons.Rounded.Palette
+    Action.UI_STYLE -> Papicons.Palette
     null -> Icons.Rounded.Extension
 }
 
@@ -188,11 +157,11 @@ fun actionLabel(a: Action?): Int = when (a) {
 fun askLabel(a: Ask): Int = if (a.key == Action.NETWORK_ANY) R.string.action_network_any else actionLabel(a.action)
 
 fun areaIcon(area: Area): ImageVector = when (area) {
-    Area.PLAYBACK -> Icons.Rounded.PlayCircle
+    Area.PLAYBACK -> Papicons.Play
     Area.LYRICS -> Icons.Rounded.Lyrics
     Area.AUDIO -> Icons.Rounded.Headphones
-    Area.HOME -> Icons.Rounded.Home
-    Area.MENUS -> Icons.Rounded.MoreHoriz
+    Area.HOME -> Papicons.Home
+    Area.MENUS -> Papicons.DotsHorizontal
     Area.OTHER -> Icons.Rounded.Extension
 }
 
@@ -207,39 +176,39 @@ fun areaLabel(area: Area): Int = when (area) {
 
 /** A block's icon name ([app.myspoti.extensions.Blocks.ICONS]) as the app's own icon. */
 fun blockIcon(name: String): ImageVector = when (name) {
-    "add" -> Icons.Rounded.Add
+    "add" -> Papicons.Add
     "album" -> Icons.Rounded.Album
-    "artist" -> Icons.Rounded.Person
-    "bolt" -> Icons.Rounded.Bolt
-    "bookmark" -> Icons.Rounded.Bookmark
+    "artist" -> Papicons.User
+    "bolt" -> Papicons.Bolt
+    "bookmark" -> Papicons.Bookmark
     "chart" -> Icons.Rounded.BarChart
-    "check" -> Icons.Rounded.Check
-    "download" -> Icons.Rounded.Download
-    "edit" -> Icons.Rounded.Edit
-    "favorite" -> Icons.Rounded.Favorite
+    "check" -> Papicons.Check
+    "download" -> Papicons.Download
+    "edit" -> Papicons.Pen
+    "favorite" -> Papicons.Heart
     "headphones" -> Icons.Rounded.Headphones
-    "info" -> Icons.Rounded.Info
-    "language" -> Icons.Rounded.Language
-    "link" -> Icons.Rounded.Link
+    "info" -> Papicons.Info
+    "language" -> Papicons.Globe
+    "link" -> Papicons.Link
     "lyrics" -> Icons.Rounded.Lyrics
     "mic" -> Icons.Rounded.Mic
     "music" -> Icons.Rounded.MusicNote
-    "open" -> Icons.AutoMirrored.Rounded.OpenInNew
-    "play" -> Icons.Rounded.PlayArrow
+    "open" -> Papicons.ExternalLink
+    "play" -> Papicons.Play
     "playlist" -> Icons.AutoMirrored.Rounded.PlaylistPlay
-    "queue" -> Icons.AutoMirrored.Rounded.QueueMusic
+    "queue" -> Papicons.Playlist
     "radio" -> Icons.Rounded.Radio
     "refresh" -> Icons.Rounded.Refresh
     "repeat" -> Icons.Rounded.Repeat
-    "search" -> Icons.Rounded.Search
-    "settings" -> Icons.Rounded.Settings
-    "share" -> Icons.Rounded.Share
+    "search" -> Papicons.Search
+    "settings" -> Papicons.Gears
+    "share" -> Papicons.ExternalLink
     "shuffle" -> Icons.Rounded.Shuffle
-    "star" -> Icons.Rounded.Star
-    "timer" -> Icons.Rounded.Timer
+    "star" -> Papicons.Star
+    "timer" -> Papicons.Clock
     "translate" -> Icons.Rounded.Translate
     "tune" -> Icons.Rounded.Tune
-    "volume" -> Icons.AutoMirrored.Rounded.VolumeUp
+    "volume" -> Papicons.Volume
     else -> Icons.Rounded.Extension
 }
 
@@ -450,7 +419,7 @@ fun ExtensionPlayerButtons(track: app.myspoti.extensions.TrackInfo?) {
             if (b is Block.Button) ExtButton(b.label, b.icon) { Extensions.tap(owner, Surface.PLAYER, b.action, context) }
         }
         if (shown.overflow.isNotEmpty()) Box {
-            IconButton(onClick = { more = true }) { Icon(Icons.Rounded.MoreHoriz, stringResource(R.string.ext_overflow), tint = Color.White.copy(alpha = 0.8f)) }
+            IconButton(onClick = { more = true }) { Icon(Papicons.DotsHorizontal, stringResource(R.string.ext_overflow), tint = Color.White.copy(alpha = 0.8f)) }
             DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
                 shown.overflow.forEach { (owner, b) ->
                     if (b is Block.Button) DropdownMenuItem(

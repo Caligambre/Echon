@@ -1,12 +1,12 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 
 import androidx.compose.ui.res.stringResource
 
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -367,7 +367,7 @@ fun MiniPlayer() {
                                 modifier = Modifier.titleMarquee(iterations = 1),
                             )
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Icon(Icons.AutoMirrored.Filled.VolumeUp, contentDescription = null, tint = com.music.spotui.ui.theme.AppAccent, modifier = Modifier.size(14.dp))
+                                Icon(Papicons.Volume, contentDescription = null, tint = com.music.spotui.ui.theme.AppAccent, modifier = Modifier.size(14.dp))
                                 Text(remote.name, color = com.music.spotui.ui.theme.AppAccent, fontSize = 12.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis, modifier = Modifier.padding(start = 4.dp))
                             }
                         }

@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
@@ -24,9 +25,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -280,7 +278,7 @@ private fun GroupRow(group: RecentGroup, expanded: Boolean, onToggle: () -> Unit
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Rounded.KeyboardArrowDown,
+                Papicons.ChevronDown,
                 contentDescription = stringResource(if (expanded) R.string.recents_collapse else R.string.recents_expand),
                 tint = Immersive.Text,
                 modifier = Modifier.size(20.dp).rotate(rotation),
@@ -329,7 +327,7 @@ private fun RecentCover(context: RecentItem, round: Boolean) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Favorite,
+                    Papicons.Heart,
                     contentDescription = stringResource(R.string.lbl_liked_songs),
                     tint = Color.White,
                     modifier = Modifier.size(13.dp),

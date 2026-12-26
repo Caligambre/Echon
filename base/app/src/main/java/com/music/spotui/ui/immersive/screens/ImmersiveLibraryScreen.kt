@@ -6,6 +6,7 @@
  */
 package com.music.spotui.ui.immersive.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.cappedPageWidth
 import com.music.spotui.ui.immersive.shell.immersiveHazeSource
 import com.music.spotui.ui.immersive.shell.immersiveChromeScroll
@@ -48,9 +49,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
 import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -283,12 +282,12 @@ fun ImmersiveLibraryScreen(navController: NavController) {
         val collapse = if (gridView && !loading) gridCollapse(gridState) else rememberTopBarCollapse(listState)
         ImmersiveTopBar(title, collapse) {
             ImmersiveBarAction(
-                Icons.Rounded.Add,
+                Papicons.Add,
                 stringResource(R.string.lbl_playlist_create),
                 onClick = { creating = true },
             )
             ImmersiveBarAction(
-                Icons.Rounded.Search,
+                Papicons.Search,
                 stringResource(R.string.lbl_library_search_hint),
                 onClick = {
                     searchActive = !searchActive

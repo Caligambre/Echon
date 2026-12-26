@@ -12,8 +12,8 @@
  */
 package com.music.spotui.ui.immersive.lyrics
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material.icons.rounded.Abc
 import androidx.compose.material.icons.rounded.Translate
 import com.music.spotui.ui.components.secondaryClick
 import android.os.Build
@@ -128,7 +128,6 @@ import kotlin.math.abs
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FormatQuote
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Icon
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
@@ -241,7 +240,7 @@ fun ImmersiveLyricsPanel(modifier: Modifier = Modifier, contentPadding: PaddingV
                                 ),
                         ) {
                             if (canRomanize) LyricsToggle(
-                                icon = Icons.Rounded.Abc,
+                                icon = Papicons.Font,
                                 description = stringResource(R.string.lyrics_romanize),
                                 on = LyricsRomanizationPref.on,
                                 onClick = { LyricsRomanizationPref.set(context, !LyricsRomanizationPref.on) },
@@ -905,7 +904,7 @@ private fun ShareBar(canShare: Boolean, onCancel: () -> Unit, onShare: () -> Uni
             ImmersiveButton(stringResource(R.string.action_cancel_label), onCancel, Modifier.weight(1f))
             ImmersiveButton(
                 stringResource(R.string.lbl_lyrics_share), onShare, Modifier.weight(1f),
-                icon = Icons.Rounded.Share, filled = true, enabled = canShare,
+                icon = Papicons.ExternalLink, filled = true, enabled = canShare,
             )
         }
     }

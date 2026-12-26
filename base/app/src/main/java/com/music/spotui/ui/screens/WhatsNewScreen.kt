@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,14 +21,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
-import androidx.compose.material.icons.automirrored.outlined.QueueMusic
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.MoreHoriz
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -182,7 +176,7 @@ internal fun WhatsNewOptionsSheet(item: WhatsNewItem, saved: Boolean, onDismiss:
             Text(item.title, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             com.music.spotui.ui.components.OptionRow(
-                if (saved) Icons.Filled.CheckCircle else Icons.Outlined.AddCircleOutline,
+                if (saved) Papicons.CheckCircle else Papicons.Plus,
                 stringResource(when {
                     episode && saved -> R.string.episode_unsave
                     episode -> R.string.episode_save
@@ -193,7 +187,7 @@ internal fun WhatsNewOptionsSheet(item: WhatsNewItem, saved: Boolean, onDismiss:
                 SongPlayer.setSaved(item.uri, !saved)
                 onDismiss()
             }
-            com.music.spotui.ui.components.OptionRow(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.lbl_queue_add)) {
+            com.music.spotui.ui.components.OptionRow(Papicons.Playlist, stringResource(R.string.lbl_queue_add)) {
                 if (episode) SongPlayer.addEpisodeToQueue("episode:" + item.uri.substringAfterLast(':'))
                 else com.music.spotui.di.CollectionQueue.queue(item.uri, next = false)
                 onDismiss()
@@ -270,7 +264,7 @@ fun WhatsNewScreen(navController: NavController) {
             modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp),
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = Papicons.ArrowLeft,
                 contentDescription = stringResource(R.string.lbl_back),
                 tint = AppText,
                 modifier = Modifier.wideClickable(horizontal = 8.dp, vertical = 10.dp) { navController.popBackStack() }
@@ -358,7 +352,7 @@ private fun WhatsNewRow(item: WhatsNewItem, onClick: () -> Unit) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
                 LikeButton(liked = saved, size = 24.dp) { SongPlayer.setSaved(item.uri, !saved) }
                 Icon(
-                    Icons.Filled.MoreHoriz,
+                    Papicons.DotsHorizontal,
                     contentDescription = stringResource(R.string.lbl_more),
                     tint = AppMuted,
                     modifier = Modifier.padding(start = 12.dp).clip(CircleShape).clickable { menu = true }.padding(8.dp).size(24.dp),
@@ -369,7 +363,7 @@ private fun WhatsNewRow(item: WhatsNewItem, onClick: () -> Unit) {
                     modifier = Modifier.size(40.dp).clip(CircleShape).background(AppText).clickable { item.togglePlay(playback) },
                 ) {
                     Icon(
-                        if (playback.playing) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                        if (playback.playing) Papicons.Pause else Papicons.Play,
                         contentDescription = stringResource(if (playback.playing) R.string.lbl_pause else R.string.lbl_play),
                         tint = Color.Black,
                         modifier = Modifier.size(24.dp),

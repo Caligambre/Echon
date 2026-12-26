@@ -4,6 +4,7 @@
  */
 package com.music.spotui.ui.immersive.components
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -18,9 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -78,7 +76,7 @@ fun ImmersiveSearchField(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Rounded.Search,
+            Papicons.Search,
             contentDescription = stringResource(R.string.immersive_shell_search_hint),
             tint = Immersive.TextSecondary,
             modifier = Modifier
@@ -127,7 +125,7 @@ fun ImmersiveSearchField(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.Close,
+                    Papicons.Cross,
                     contentDescription = stringResource(R.string.immersive_shell_search_clear),
                     tint = Immersive.TextSecondary,
                     modifier = Modifier.size(18.dp),

@@ -12,6 +12,7 @@
 // Parts adapted from Android's JetStream sample (https://github.com/android/tv-samples), Copyright 2023 Google LLC, Apache License 2.0.
 package com.music.spotui.ui.tv
 
+import com.music.spotui.ui.icons.Papicons
 import android.app.UiModeManager
 import android.content.Context
 import android.content.pm.PackageManager
@@ -55,7 +56,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -446,7 +446,7 @@ internal fun TvSongsPage(entry: LibraryEntry, p: ContextPageModel, onPlay: () ->
                 if (p.tracks.isNotEmpty()) Text(pluralStringResource(R.plurals.lbl_n_songs, p.tracks.size, p.tracks.size),
                     style = TvType.bodySmall, modifier = Modifier.padding(top = 2.dp))
                 Row(Modifier.padding(top = TvSpace.default), horizontalArrangement = Arrangement.spacedBy(TvSpace.small + TvSpace.tiny)) {
-                    TvPillButton(Icons.Default.PlayArrow, stringResource(R.string.immersive_player_play), filled = true, modifier = Modifier.focusRequester(playFocus), onClick = onPlay)
+                    TvPillButton(Papicons.Play, stringResource(R.string.immersive_player_play), filled = true, modifier = Modifier.focusRequester(playFocus), onClick = onPlay)
                     TvPillButton(Icons.Default.Shuffle, stringResource(R.string.immersive_shell_shuffle), filled = false, onClick = onShuffle)
                 }
             }
@@ -505,7 +505,7 @@ internal fun TvSongRow(s: SongsModel, number: Int?, onClick: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (number != null) Box(Modifier.width(36.dp)) {
-            if (focused) Icon(Icons.Default.PlayArrow, null, tint = fg, modifier = Modifier.size(20.dp))
+            if (focused) Icon(Papicons.Play, null, tint = fg, modifier = Modifier.size(20.dp))
             else Text("$number", style = TvType.bodyMedium, color = TvSubtle)
         }
         else TvCover(s.coverUri, Modifier.size(44.dp), RoundedCornerShape(6.dp), seed = s.title)

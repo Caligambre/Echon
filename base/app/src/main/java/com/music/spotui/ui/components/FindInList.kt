@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
 
@@ -14,9 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,7 +109,7 @@ fun SearchClearButton(
             },
     ) {
         Icon(
-            Icons.Default.Close,
+            Papicons.Cross,
             contentDescription = stringResource(R.string.immersive_shell_search_clear),
             tint = tint,
             modifier = Modifier.size(18.dp),
@@ -127,7 +125,7 @@ fun FindInListField(query: String, onQuery: (String) -> Unit, hint: String, modi
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp)).background(Color(0x33FFFFFF)).padding(horizontal = 12.dp),
     ) {
-        Icon(Icons.Default.Search, contentDescription = null, tint = AppText, modifier = Modifier.size(18.dp))
+        Icon(Papicons.Search, contentDescription = null, tint = AppText, modifier = Modifier.size(18.dp))
         BasicTextField(
             value = query,
             onValueChange = onQuery,

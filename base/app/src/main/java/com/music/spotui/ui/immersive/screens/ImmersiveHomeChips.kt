@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.screens
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -114,7 +114,7 @@ internal fun ImmersiveHomeFacets(facet: String, labels: Map<String, String>, pod
                 .padding(horizontal = 8.dp, vertical = 6.dp),
         ) {
             androidx.compose.material3.Icon(
-                androidx.compose.material.icons.Icons.Rounded.Close, contentDescription = labels[""],
+                Papicons.Cross, contentDescription = labels[""],
                 tint = Immersive.Text, modifier = Modifier.size(18.dp),
             )
         }

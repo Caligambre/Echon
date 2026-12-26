@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.sheets.ImmersiveAlertDialog
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,12 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
-import androidx.compose.material.icons.rounded.Link
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -246,10 +241,10 @@ fun ImmersiveExtensionsScreen(navController: NavController) {
             footerRes = if (tab == 0) R.string.extensions_repository_warning else null,
         ) {
             if (tab == 0) row {
-                ImmersiveGroupRow(stringResource(R.string.extensions_repository_add), icon = Icons.Rounded.Add, chevron = true, onClick = { askRepo = true })
+                ImmersiveGroupRow(stringResource(R.string.extensions_repository_add), icon = Papicons.Add, chevron = true, onClick = { askRepo = true })
             }
-            row { ImmersiveGroupRow(stringResource(R.string.extensions_install_file), icon = Icons.Rounded.Folder, chevron = true, onClick = pickFile) }
-            row { ImmersiveGroupRow(stringResource(R.string.extensions_install_url), icon = Icons.Rounded.Link, chevron = true, onClick = { askUrl = true }) }
+            row { ImmersiveGroupRow(stringResource(R.string.extensions_install_file), icon = Papicons.Folder, chevron = true, onClick = pickFile) }
+            row { ImmersiveGroupRow(stringResource(R.string.extensions_install_url), icon = Papicons.Link, chevron = true, onClick = { askUrl = true }) }
         }
     }
 
@@ -307,7 +302,7 @@ private fun RepoHeader(repo: ExtensionStore.Repo, onRefresh: () -> Unit, onRemov
             }
             if (repo.loading) CircularProgressIndicator(Modifier.padding(10.dp).size(20.dp), color = Immersive.Accent, strokeWidth = 2.dp)
             else ImmersiveRowIcon(Icons.Rounded.Refresh, stringResource(R.string.extensions_repository_refresh), onClick = onRefresh)
-            if (!official) ImmersiveRowIcon(Icons.Rounded.DeleteOutline, stringResource(R.string.extensions_repository_remove), onClick = onRemove)
+            if (!official) ImmersiveRowIcon(Papicons.Trash, stringResource(R.string.extensions_repository_remove), onClick = onRemove)
         }
         repo.error?.let { Text(stringResource(R.string.extensions_repo_error, it), style = Immersive.Caption.copy(color = Warning)) }
         if (repo.catalog?.extensions?.isEmpty() == true) Text(stringResource(R.string.extensions_repo_empty), style = Immersive.Caption)
@@ -394,9 +389,9 @@ private fun LazyListScope.areaSection(
                     }
                     // Sources are ordered per action, in Settings (see the hint under them).
                     if (list.size >= 2 && area != Area.AUDIO) Row {
-                        ImmersiveRowIcon(Icons.Rounded.KeyboardArrowUp, stringResource(R.string.extensions_move_up), enabled = i > 0, tint = Immersive.Text,
+                        ImmersiveRowIcon(Papicons.ChevronUp, stringResource(R.string.extensions_move_up), enabled = i > 0, tint = Immersive.Text,
                             onClick = { Extensions.movePriority(area, e.id, -1) })
-                        ImmersiveRowIcon(Icons.Rounded.KeyboardArrowDown, stringResource(R.string.extensions_move_down), enabled = i < list.lastIndex, tint = Immersive.Text,
+                        ImmersiveRowIcon(Papicons.ChevronDown, stringResource(R.string.extensions_move_down), enabled = i < list.lastIndex, tint = Immersive.Text,
                             onClick = { Extensions.movePriority(area, e.id, 1) })
                     }
                 }
@@ -450,7 +445,7 @@ private fun InstalledRow(
             }
         },
         trailing = {
-            ImmersiveRowIcon(Icons.Rounded.DeleteOutline, stringResource(R.string.extension_uninstall), onClick = { askUninstall = true })
+            ImmersiveRowIcon(Papicons.Trash, stringResource(R.string.extension_uninstall), onClick = { askUninstall = true })
             ImmersiveSwitch(e.enabled) { enable(e.id, it) }
         },
     ) {

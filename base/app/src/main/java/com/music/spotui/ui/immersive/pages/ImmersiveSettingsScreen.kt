@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.sheets.ImmersiveAlertDialog
 import com.music.spotui.data.preferences.TransitionPref.Mode as TransitionMode
 import androidx.activity.compose.BackHandler
@@ -23,15 +24,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SignalCellularAlt
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Storage
 import androidx.compose.material.icons.rounded.Lyrics
@@ -161,7 +156,7 @@ private fun SettingsRoot(navController: NavController, open: (SettingsPage) -> U
         title = stringResource(R.string.settings_screen_title), onBack = back,
         actions = {
             com.music.spotui.ui.immersive.shell.ImmersiveBarAction(
-                Icons.Rounded.Search, stringResource(R.string.settings_search), onClick = { query = if (query == null) "" else null },
+                Papicons.Search, stringResource(R.string.settings_search), onClick = { query = if (query == null) "" else null },
             )
         },
     ) {
@@ -195,7 +190,7 @@ private fun SettingsRoot(navController: NavController, open: (SettingsPage) -> U
             row {
                 ImmersiveGroupRow(
                     stringResource(R.string.accounts_title), detail = com.music.spotui.ui.components.accountProviderLabel(com.music.spotui.data.preferences.AccountProviderPref.id),
-                    icon = Icons.Rounded.Person, chevron = true, onClick = { open(SettingsPage.Accounts) },
+                    icon = Papicons.User, chevron = true, onClick = { open(SettingsPage.Accounts) },
                 )
             }
             row {
@@ -204,7 +199,7 @@ private fun SettingsRoot(navController: NavController, open: (SettingsPage) -> U
             }
         }
         immersiveGroup("root") {
-            row { ImmersiveGroupRow(stringResource(R.string.settings_section_playback), icon = Icons.Rounded.PlayArrow, chevron = true, onClick = { open(SettingsPage.Playback) }) }
+            row { ImmersiveGroupRow(stringResource(R.string.settings_section_playback), icon = Papicons.Play, chevron = true, onClick = { open(SettingsPage.Playback) }) }
             row {
                 ImmersiveGroupRow(
                     stringResource(R.string.settings_transitions_title), icon = Icons.Rounded.GraphicEq, chevron = true,
@@ -212,14 +207,14 @@ private fun SettingsRoot(navController: NavController, open: (SettingsPage) -> U
                 )
             }
             row { ImmersiveGroupRow(stringResource(R.string.settings_section_library), icon = Icons.Rounded.LibraryMusic, chevron = true, onClick = { open(SettingsPage.Library) }) }
-            row { ImmersiveGroupRow(stringResource(R.string.settings_section_downloads), icon = Icons.Rounded.Download, chevron = true, onClick = { open(SettingsPage.Downloads) }) }
+            row { ImmersiveGroupRow(stringResource(R.string.settings_section_downloads), icon = Papicons.Download, chevron = true, onClick = { open(SettingsPage.Downloads) }) }
             row { ImmersiveGroupRow(stringResource(R.string.settings_section_lyrics), icon = Icons.Rounded.Lyrics, chevron = true, onClick = { open(SettingsPage.Lyrics) }) }
         }
         immersiveGroup("more") {
-            row { ImmersiveGroupRow(stringResource(R.string.settings_section_display), icon = Icons.Rounded.Palette, chevron = true, onClick = { open(SettingsPage.Display) }) }
+            row { ImmersiveGroupRow(stringResource(R.string.settings_section_display), icon = Papicons.Palette, chevron = true, onClick = { open(SettingsPage.Display) }) }
             row { ImmersiveGroupRow(stringResource(R.string.settings_section_data), icon = Icons.Rounded.SignalCellularAlt, chevron = true, onClick = { open(SettingsPage.Data) }) }
             row { ImmersiveGroupRow(stringResource(R.string.settings_section_storage), icon = Icons.Rounded.Storage, chevron = true, onClick = { open(SettingsPage.Storage) }) }
-            row { ImmersiveGroupRow(stringResource(R.string.settings_section_app), icon = Icons.Rounded.Info, chevron = true, onClick = { open(SettingsPage.App) }) }
+            row { ImmersiveGroupRow(stringResource(R.string.settings_section_app), icon = Papicons.Info, chevron = true, onClick = { open(SettingsPage.App) }) }
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.compose.foundation.Image
@@ -19,8 +20,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -205,7 +204,7 @@ fun ImmersiveDownloadsScreen(navController: NavController) {
                             DownloadBadge(status, size = 20.dp)
                             Spacer(Modifier.width(12.dp))
                             Icon(
-                                Icons.Rounded.Close,
+                                Papicons.Cross,
                                 contentDescription = stringResource(R.string.download_cancel),
                                 tint = Immersive.TextSecondary,
                                 modifier = Modifier
@@ -270,7 +269,7 @@ private fun NoticeCard(title: String, detail: String?, onClick: () -> Unit, icon
         }
         if (icon) {
             Spacer(Modifier.width(12.dp))
-            Icon(Icons.Rounded.Close, contentDescription = title, tint = Immersive.TextSecondary, modifier = Modifier.size(20.dp))
+            Icon(Papicons.Cross, contentDescription = title, tint = Immersive.TextSecondary, modifier = Modifier.size(20.dp))
         }
     }
 }

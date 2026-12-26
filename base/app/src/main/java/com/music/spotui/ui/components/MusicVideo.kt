@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.ui.res.stringResource
 
 import androidx.activity.compose.BackHandler
@@ -26,10 +27,8 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Fullscreen
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.OndemandVideo
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -122,7 +121,7 @@ fun VideoSwitchPill(on: Boolean, modifier: Modifier = Modifier) {
                     .padding(start = 10.dp, end = 12.dp),
             ) {
                 Icon(
-                    Icons.Default.VolumeUp,
+                    Papicons.Volume,
                     contentDescription = null,
                     tint = if (clip) com.music.spotui.ui.theme.AppAccent else Color.White,
                     modifier = Modifier.size(16.dp),
@@ -148,7 +147,7 @@ private fun SwitchPill(on: Boolean) {
             .padding(start = 10.dp, end = 12.dp),
     ) {
         Icon(
-            if (on) Icons.Default.MusicNote else Icons.Default.OndemandVideo,
+            if (on) Icons.Default.MusicNote else Papicons.HorizontalVideo,
             contentDescription = stringResource(R.string.av_toggle_desc),
             tint = Color.White,
             modifier = Modifier.size(16.dp),

@@ -12,6 +12,7 @@
  */
 package com.music.spotui.ui.immersive.lyrics
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.spring
@@ -40,7 +41,6 @@ import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.Column
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Repeat
@@ -548,7 +548,7 @@ private fun QueueEntry(row: QRow, removed: SnapshotStateList<String>, dragging: 
                     contentAlignment = Alignment.CenterEnd,
                 ) {
                     Icon(
-                        Icons.Rounded.Close,
+                        Papicons.Cross,
                         contentDescription = stringResource(R.string.immersive_queue_remove),
                         tint = Immersive.TextSecondary,
                         modifier = Modifier.size(22.dp),

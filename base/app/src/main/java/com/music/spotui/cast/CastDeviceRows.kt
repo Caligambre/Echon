@@ -1,5 +1,6 @@
 package com.music.spotui.cast
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -11,8 +12,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cast
 import androidx.compose.material.icons.filled.CastConnected
-import androidx.compose.material.icons.filled.Smartphone
-import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
@@ -51,7 +50,7 @@ fun CastDeviceRows(onDismiss: () -> Unit) {
     val ownSong = LocalPlayer.active.value
     if (casting != null) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp)) {
-            Icon(Icons.Default.VolumeUp, contentDescription = null, tint = AppMuted, modifier = Modifier.size(22.dp))
+            Icon(Papicons.Volume, contentDescription = null, tint = AppMuted, modifier = Modifier.size(22.dp))
             Slider(
                 value = CastPlayback.volume.floatValue,
                 onValueChange = { CastPlayback.setVolume(it) },
@@ -59,7 +58,7 @@ fun CastDeviceRows(onDismiss: () -> Unit) {
                 modifier = Modifier.padding(start = 12.dp).weight(1f),
             )
         }
-        CastRow(Icons.Default.Smartphone, stringResource(R.string.lbl_this_phone), null) {
+        CastRow(Papicons.Phone, stringResource(R.string.lbl_this_phone), null) {
             CastPlayback.stop(back = true); onDismiss()
         }
     }

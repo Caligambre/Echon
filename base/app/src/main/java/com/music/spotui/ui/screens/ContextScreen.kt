@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.titleMarquee
 import com.music.spotui.ui.components.wideClickable
 import com.music.spotui.ui.theme.AppDestructive
@@ -11,8 +12,6 @@ import com.music.spotui.ui.theme.AppMuted
 
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.DragHandle
-import androidx.compose.material.icons.filled.ArrowUpward
-import androidx.compose.material.icons.filled.ArrowDownward
 import androidx.compose.ui.res.stringResource
 
 import kotlinx.coroutines.flow.first
@@ -41,14 +40,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.outlined.Group
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -62,7 +55,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.graphicsLayer
@@ -106,7 +98,6 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.sync.withLock
 import androidx.compose.foundation.layout.offset
-import androidx.compose.material.icons.filled.AutoAwesome
 import app.myspoti.host.android.MyspotiRuntime
 
 private val SpotifyGreen: Color get() = com.music.spotui.ui.theme.AppAccent
@@ -842,7 +833,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         .clip(CircleShape)
                         .background(Color.Black.copy(alpha = 0.35f))
                 ) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = AppText)
+                    Icon(Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = AppText)
                 }
                 // The cover: two thirds of the width as on phones, but never more than 40 % of the
                 // window's height nor 360 dp (it grew to 686 dp on a landscape tablet, the whole
@@ -959,7 +950,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                                 modifier = Modifier.size(com.music.spotui.ui.components.MinTouch).pressable(0.9f) { addingSongs = true }
                                     .wrapContentSize().size(36.dp).clip(CircleShape).background(AppText.copy(alpha = 0.12f)),
                             ) {
-                                Icon(Icons.Default.Add, contentDescription = stringResource(R.string.add_songs_title), tint = AppText, modifier = Modifier.size(24.dp))
+                                Icon(Papicons.Add, contentDescription = stringResource(R.string.add_songs_title), tint = AppText, modifier = Modifier.size(24.dp))
                             }
                             Spacer(Modifier.width(4.dp))
                         }
@@ -994,7 +985,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                             }
                         }
                         if (onSpotify && (p.type == "playlist" || p.type == "album" || p.type == "liked" || p.type == "liked-artist")) {
-                            Icon(Icons.Default.MoreVert, stringResource(R.string.lbl_more), tint = AppText.copy(alpha = 0.8f),
+                            Icon(Papicons.DotsVertical, stringResource(R.string.lbl_more), tint = AppText.copy(alpha = 0.8f),
                                 modifier = Modifier.size(com.music.spotui.ui.components.MinTouch).pressable(0.9f) { if (p.type == "playlist") playlistMenu = true else albumMenu = true }
                                     .wrapContentSize().size(26.dp))
                         }
@@ -1061,7 +1052,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                         )
                         // At the glyph's corner, 11 dp in from the 48 dp touch square's.
                         if (smart) Icon(
-                            androidx.compose.material.icons.Icons.Default.AutoAwesome, contentDescription = null, tint = SpotifyGreen,
+                            Papicons.Sparkles, contentDescription = null, tint = SpotifyGreen,
                             modifier = Modifier.align(Alignment.TopEnd).offset(x = (-5).dp, y = 5.dp).size(11.dp),
                         )
                         }
@@ -1126,7 +1117,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
                 modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp).fillMaxWidth()
                     .clip(RoundedCornerShape(10.dp)).background(AppText.copy(alpha = 0.06f)).padding(12.dp),
             ) {
-                Icon(Icons.Outlined.Group, contentDescription = null, tint = AppMuted, modifier = Modifier.size(20.dp))
+                Icon(Papicons.Users, contentDescription = null, tint = AppMuted, modifier = Modifier.size(20.dp))
                 Text(stringResource(R.string.playlist_collab_locked, p.ownerName.ifBlank { stringResource(R.string.playlist_collab_owner) }),
                     color = AppMuted, fontSize = 13.sp, modifier = Modifier.padding(start = 10.dp))
             }
@@ -1226,7 +1217,7 @@ private fun ContextContent(navController: NavController, vm: ContextViewModel, p
             contentAlignment = Alignment.Center,
             modifier = Modifier.padding(horizontal = 8.dp).wideClickable(horizontal = 8.dp, vertical = 8.dp) { navController.navigateUp() }.size(40.dp),
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = AppText)
+            Icon(Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = AppText)
         }
         // Centred, as on the artist page.
         Text(p.name, color = AppText, fontSize = 18.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -1327,7 +1318,7 @@ private fun RecommendedRow(song: SongsModel, isCurrent: Boolean, onPlay: () -> U
             Text(song.singer, color = AppMuted, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         androidx.compose.material3.IconButton(onClick = onAdd) {
-            Icon(androidx.compose.material.icons.Icons.Outlined.AddCircleOutline, contentDescription = stringResource(R.string.recommended_songs_add), tint = AppText)
+            Icon(Papicons.Plus, contentDescription = stringResource(R.string.recommended_songs_add), tint = AppText)
         }
     }
 }
@@ -1371,7 +1362,7 @@ internal fun MembersSheet(
                     if (!m.isOwner && (ownPlaylist || ownRow)) {
                         var open by remember { mutableStateOf(false) }
                         Box {
-                            Icon(Icons.Default.MoreVert, contentDescription = null, tint = AppText,
+                            Icon(Papicons.DotsVertical, contentDescription = null, tint = AppText,
                                 modifier = Modifier.size(40.dp).clip(CircleShape).clickable { open = true }.padding(8.dp))
                             androidx.compose.material3.DropdownMenu(expanded = open, onDismissRequest = { open = false }, containerColor = tone(0xFF282828)) {
                                 @Composable fun item(label: Int, action: () -> Unit) = androidx.compose.material3.DropdownMenuItem(
@@ -1488,13 +1479,13 @@ private fun TrackRow(
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.size(20.dp).clip(CircleShape).background(SpotifyGreen),
                 ) {
-                    Icon(Icons.Default.Check, contentDescription = stringResource(R.string.liked_song), tint = Color.Black, modifier = Modifier.size(14.dp))
+                    Icon(Papicons.Check, contentDescription = stringResource(R.string.liked_song), tint = Color.Black, modifier = Modifier.size(14.dp))
                 }
             }
             // No gap: the ⋮'s touch square starts 12 dp before its glyph.
         }
         Icon(
-            Icons.Default.MoreVert,
+            Papicons.DotsVertical,
             contentDescription = stringResource(R.string.lbl_more),
             tint = AppText.copy(alpha = 0.7f),
             modifier = Modifier.size(com.music.spotui.ui.components.MinTouch).pressable(0.96f) { onMore() }
@@ -1522,7 +1513,7 @@ private fun LikedCover(modifier: Modifier) {
             .clip(RoundedCornerShape(4.dp))
             .background(Brush.linearGradient(listOf(Color(0xFF450AF5), Color(0xFF8E8EE5), Color(0xFFC4EFD9)))),
     ) {
-        Icon(Icons.Default.Favorite, contentDescription = null, tint = AppText, modifier = Modifier.fillMaxWidth(0.4f).aspectRatio(1f))
+        Icon(Papicons.Heart, contentDescription = null, tint = AppText, modifier = Modifier.fillMaxWidth(0.4f).aspectRatio(1f))
     }
 }
 
@@ -1700,7 +1691,7 @@ private fun TrackSortButton(sort: TrackOrder, onSort: (TrackOrder) -> Unit) {
                 androidx.compose.material3.DropdownMenuItem(
                     text = { Text(stringResource(option.label), color = if (option == sort.sort) SpotifyGreen else AppText) },
                     trailingIcon = if (option == sort.sort) { {
-                        Icon(if (sort.reversed) Icons.Default.ArrowUpward else Icons.Default.ArrowDownward,
+                        Icon(if (sort.reversed) Papicons.ArrowUp else Papicons.ArrowDown,
                             contentDescription = null, tint = SpotifyGreen, modifier = Modifier.size(18.dp))
                     } } else null,
                     onClick = { open = false; onSort(if (option == sort.sort) sort.copy(reversed = !sort.reversed) else TrackOrder(option)) },

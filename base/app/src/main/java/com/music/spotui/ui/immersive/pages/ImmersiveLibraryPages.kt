@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.sheets.ImmersiveAlertDialog
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -8,9 +9,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -87,8 +85,8 @@ fun ImmersiveFolderScreen(navController: NavController, uri: String, initialName
 
     if (menu) ImmersiveSheet(onDismiss = { menu = false }) {
         ImmersiveSheetRow(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.lbl_new_playlist), onClick = { menu = false; newPlaylist = true })
-        ImmersiveSheetRow(Icons.Rounded.Edit, stringResource(R.string.lbl_folder_rename), onClick = { menu = false; renaming = true })
-        ImmersiveSheetRow(Icons.Rounded.DeleteOutline, stringResource(R.string.folder_delete), destructive = true, onClick = { menu = false; deletingFolder = true })
+        ImmersiveSheetRow(Papicons.Pen, stringResource(R.string.lbl_folder_rename), onClick = { menu = false; renaming = true })
+        ImmersiveSheetRow(Papicons.Trash, stringResource(R.string.folder_delete), destructive = true, onClick = { menu = false; deletingFolder = true })
     }
     itemMenu?.let { LibraryItemSheet(it, onDismiss = { itemMenu = null }, onChanged = { generation++ }) }
     if (deletingFolder) ImmersiveAlertDialog(
@@ -157,7 +155,7 @@ fun ImmersiveFolderScreen(navController: NavController, uri: String, initialName
             )
         }
         ImmersiveTopBar(title = name, collapse = rememberTopBarCollapse(listState), onBack = { navController.navigateUp() }) {
-            ImmersiveBarAction(Icons.Rounded.MoreHoriz, stringResource(R.string.lbl_more), onClick = { menu = true })
+            ImmersiveBarAction(Papicons.DotsHorizontal, stringResource(R.string.lbl_more), onClick = { menu = true })
         }
     }
 }
@@ -177,8 +175,8 @@ fun ImmersiveLocalPlaylistScreen(navController: NavController, id: String) {
         return
     }
     if (menu) ImmersiveSheet(onDismiss = { menu = false }) {
-        ImmersiveSheetRow(Icons.Rounded.Edit, stringResource(R.string.local_rename), onClick = { menu = false; renaming = true })
-        ImmersiveSheetRow(Icons.Rounded.DeleteOutline, stringResource(R.string.local_delete_playlist), destructive = true, onClick = {
+        ImmersiveSheetRow(Papicons.Pen, stringResource(R.string.local_rename), onClick = { menu = false; renaming = true })
+        ImmersiveSheetRow(Papicons.Trash, stringResource(R.string.local_delete_playlist), destructive = true, onClick = {
             menu = false
             navController.navigateUp()
             LocalPlaylists.delete(id)
@@ -198,7 +196,7 @@ fun ImmersiveLocalPlaylistScreen(navController: NavController, id: String) {
             pluralStringResource(R.plurals.lbl_n_songs_s, playlist.items.size, playlist.items.size.toString()),
         onBack = { navController.navigateUp() },
         actions = {
-            ImmersiveBarAction(Icons.Rounded.MoreHoriz, stringResource(R.string.lbl_more), onClick = { menu = true })
+            ImmersiveBarAction(Papicons.DotsHorizontal, stringResource(R.string.lbl_more), onClick = { menu = true })
         },
     ) {
         if (playlist.items.isEmpty()) {

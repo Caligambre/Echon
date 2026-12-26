@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppDestructive
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -22,9 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -111,7 +109,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
         item {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText,
+                    Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText,
                     modifier = Modifier.pressable(0.96f) { navController.navigateUp() }.padding(16.dp).size(26.dp),
                 )
                 Spacer(Modifier.weight(1f))
@@ -121,7 +119,7 @@ fun ProfileScreen(navController: NavController, userId: String, userName: String
                     var menu by remember { mutableStateOf(false) }
                     Box {
                         Icon(
-                            Icons.Default.MoreVert, stringResource(R.string.profile_more_options), tint = AppText,
+                            Papicons.DotsVertical, stringResource(R.string.profile_more_options), tint = AppText,
                             modifier = Modifier.pressable(0.96f) { menu = true }.padding(16.dp).size(26.dp),
                         )
                         androidx.compose.material3.DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = tone(0xFF282828)) {

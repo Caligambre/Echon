@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -36,7 +37,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Surface
@@ -56,7 +56,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -298,7 +297,7 @@ private fun HomeHeaderRow(navController: NavController, facet: String, onFacet: 
                     contentAlignment = Alignment.Center,
                     modifier = Modifier.clip(CircleShape).background(tone(0xFF2A2A2A)).clickable { onFacet("") }.padding(8.dp),
                 ) {
-                    Icon(androidx.compose.material.icons.Icons.Filled.Close, contentDescription = stringResource(R.string.lbl_filter_all),
+                    Icon(Papicons.Cross, contentDescription = stringResource(R.string.lbl_filter_all),
                         tint = AppText, modifier = Modifier.size(18.dp))
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
@@ -485,7 +484,7 @@ private fun WhatsNewBell(onClick: () -> Unit) {
             .size(34.dp),
     ) {
         androidx.compose.material3.Icon(
-            androidx.compose.material.icons.Icons.Outlined.Notifications,
+            Papicons.Bell,
             contentDescription = stringResource(R.string.whats_new_title),
             tint = AppText,
             modifier = Modifier.size(24.dp),

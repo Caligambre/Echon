@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import android.net.Uri
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -20,11 +21,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
@@ -280,7 +277,7 @@ private fun SearchField(query: String, onChange: (String) -> Unit) {
     OutlinedTextField(
         value = query, onValueChange = onChange, singleLine = true,
         placeholder = { Text(stringResource(R.string.extensions_search), color = AppMuted) },
-        leadingIcon = { Icon(Icons.Default.Search, null, tint = AppMuted) },
+        leadingIcon = { Icon(Papicons.Search, null, tint = AppMuted) },
         trailingIcon = if (query.isEmpty()) null else { { SearchClearButton(focus, AppMuted) { onChange("") } } },
         shape = RoundedCornerShape(24.dp),
         colors = OutlinedTextFieldDefaults.colors(
@@ -337,7 +334,7 @@ private fun RepoHeader(repo: ExtensionStore.Repo, onRefresh: () -> Unit, onRemov
             }
             if (repo.loading) CircularProgressIndicator(Modifier.padding(12.dp).size(20.dp), color = AppAccent, strokeWidth = 2.dp)
             else IconButton(onClick = onRefresh) { Icon(Icons.Default.Refresh, stringResource(R.string.extensions_repository_refresh), tint = AppMuted) }
-            if (!official) IconButton(onClick = onRemove) { Icon(Icons.Default.Delete, stringResource(R.string.extensions_repository_remove), tint = AppMuted) }
+            if (!official) IconButton(onClick = onRemove) { Icon(Papicons.Trash, stringResource(R.string.extensions_repository_remove), tint = AppMuted) }
         }
         repo.error?.let { Text(stringResource(R.string.extensions_repo_error, it), color = Warning, fontSize = 12.sp) }
         if (repo.catalog?.extensions?.isEmpty() == true) Text(stringResource(R.string.extensions_repo_empty), color = AppMuted, fontSize = 12.sp)
@@ -445,10 +442,10 @@ private fun AreaSection(
             // Sources are ordered per action, in Settings (see the hint under them).
             if (list.size >= 2 && area != Area.AUDIO) Row {
                 IconButton(onClick = { Extensions.movePriority(area, e.id, -1) }, enabled = i > 0, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Default.KeyboardArrowUp, stringResource(R.string.extensions_move_up), tint = if (i > 0) AppText else AppMuted.copy(alpha = 0.3f))
+                    Icon(Papicons.ChevronUp, stringResource(R.string.extensions_move_up), tint = if (i > 0) AppText else AppMuted.copy(alpha = 0.3f))
                 }
                 IconButton(onClick = { Extensions.movePriority(area, e.id, 1) }, enabled = i < list.lastIndex, modifier = Modifier.size(28.dp)) {
-                    Icon(Icons.Default.KeyboardArrowDown, stringResource(R.string.extensions_move_down), tint = if (i < list.lastIndex) AppText else AppMuted.copy(alpha = 0.3f))
+                    Icon(Papicons.ChevronDown, stringResource(R.string.extensions_move_down), tint = if (i < list.lastIndex) AppText else AppMuted.copy(alpha = 0.3f))
                 }
             }
         }
@@ -503,7 +500,7 @@ private fun InstalledRow(e: InstalledExtension, error: String?, status: app.mysp
             extra()
         }
         IconButton(onClick = { askUninstall = true }) {
-            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.extension_uninstall), tint = AppMuted)
+            Icon(Papicons.Trash, contentDescription = stringResource(R.string.extension_uninstall), tint = AppMuted)
         }
         Switch(checked = e.enabled, onCheckedChange = { enable(e.id, it) })
     }

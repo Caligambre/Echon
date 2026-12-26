@@ -1,6 +1,6 @@
 package com.music.spotui.ui.components
 
-import androidx.compose.material.icons.filled.ContentCopy
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -17,9 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -69,12 +66,12 @@ fun ArtistOptionsSheet(artistId: String, artistName: String, artistImage: String
             )
             HorizontalDivider(color = tone(0xFF3E3E3E), thickness = 0.5.dp)
             Spacer(Modifier.height(8.dp))
-            ArtistMenuRow(Icons.Default.Share, stringResource(R.string.share_link), enabled = artistId.isNotBlank()) {
+            ArtistMenuRow(Papicons.ExternalLink, stringResource(R.string.share_link), enabled = artistId.isNotBlank()) {
                 ShareItem.show(ShareTarget("spotify:artist:$artistId", artistName, coverUri = artistImage))
                 onDismiss()
             }
             ArtistMenuRow(
-                Icons.Default.Block,
+                Papicons.CrossCircle,
                 stringResource(if (banned == true) R.string.artist_unban else R.string.artist_ban),
                 enabled = banned != null,
             ) {

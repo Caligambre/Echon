@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -23,10 +24,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.outlined.QueueMusic
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
@@ -247,7 +245,7 @@ fun ArtistTopBadge(artistId: String, modifier: Modifier = Modifier) {
             .clip(RoundedCornerShape(50)).background(AppText.copy(alpha = 0.12f))
             .padding(horizontal = 10.dp, vertical = 5.dp),
     ) {
-        Icon(Icons.Filled.EmojiEvents, contentDescription = null, tint = AppAccent, modifier = Modifier.size(16.dp))
+        Icon(Papicons.Crown, contentDescription = null, tint = AppAccent, modifier = Modifier.size(16.dp))
         Spacer(Modifier.width(6.dp))
         Text(stringResource(text, n), color = AppText, fontSize = 13.sp, fontWeight = FontWeight.Bold)
     }
@@ -271,7 +269,7 @@ fun FriendActivityScreen(navController: NavController) {
         // Opened from Home's header (no longer a tab): back to it.
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(4.dp, 12.dp, 8.dp, 8.dp)) {
             androidx.compose.material3.IconButton(onClick = { navController.popBackStack() }) {
-                Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText)
+                Icon(Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText)
             }
             Text(stringResource(R.string.friends_title), fontWeight = FontWeight.Bold, color = AppText, fontSize = 22.sp, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -334,7 +332,7 @@ private fun FriendRow(f: FriendActivity, now: Long, navController: NavController
                     color = AppText, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 2.dp))
                 val where = f.contextName ?: track.album?.name
                 if (!where.isNullOrBlank()) Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top = 2.dp)) {
-                    Icon(Icons.Outlined.QueueMusic, contentDescription = null, tint = StatsSubtle, modifier = Modifier.size(14.dp))
+                    Icon(Papicons.Playlist, contentDescription = null, tint = StatsSubtle, modifier = Modifier.size(14.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(where, color = StatsSubtle, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }

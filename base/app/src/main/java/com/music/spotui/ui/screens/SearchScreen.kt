@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.cappedPageWidth
 import com.music.spotui.ui.components.secondaryClick
 import com.music.spotui.ui.theme.tone
@@ -34,9 +35,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Mic
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -293,7 +292,7 @@ fun SumUpSearchScreen(
                                 .pressable(0.96f) { searchViewModel.search(q) }
                                 .padding(horizontal = 12.dp, vertical = 7.dp),
                         ) {
-                            Icon(androidx.compose.material.icons.Icons.Default.Search, null, tint = AppMuted, modifier = Modifier.size(14.dp))
+                            Icon(Papicons.Search, null, tint = AppMuted, modifier = Modifier.size(14.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(q, color = AppText, fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         }
@@ -521,7 +520,7 @@ fun RecentItemRow(
             Text(text = subtitle, color = AppMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
         Icon(
-            imageVector = Icons.Default.Close,
+            imageVector = Papicons.Cross,
             tint = AppMuted,
             modifier = Modifier.pressable(0.96f) { onRemove() }
                 .size(20.dp)

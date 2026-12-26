@@ -14,6 +14,7 @@
 // Parts adapted from Android's JetStream sample (https://github.com/android/tv-samples), Copyright 2023 Google LLC, Apache License 2.0.
 package com.music.spotui.ui.tv
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.draw.shadow
@@ -45,13 +46,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
-import androidx.compose.material.icons.filled.Devices
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Lyrics
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
 import androidx.compose.material.icons.filled.Shuffle
@@ -221,9 +216,9 @@ internal fun TvPlayerScreen(
                 Row(Modifier.align(Alignment.End).graphicsLayer { alpha = chromeAlpha }, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     TvIconButton(Icons.Default.Lyrics, stringResource(R.string.immersive_player_lyrics), size = 44.dp,
                         tint = if (!queue) TvAccent else Color.White.copy(alpha = 0.6f)) { queue = false }
-                    TvIconButton(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.immersive_player_queue), size = 44.dp,
+                    TvIconButton(Papicons.Playlist, stringResource(R.string.immersive_player_queue), size = 44.dp,
                         tint = if (queue) TvAccent else Color.White.copy(alpha = 0.6f)) { queue = true }
-                    TvIconButton(Icons.Default.Devices, stringResource(R.string.listen_on), size = 44.dp,
+                    TvIconButton(Papicons.MultiplesScreens, stringResource(R.string.listen_on), size = 44.dp,
                         tint = if (state.deviceName != null) TvAccent else Color.White.copy(alpha = 0.6f), onClick = onDevices)
                 }
                 // Lyrics are content, not chrome: they stay when the controls hide; the queue fades.
@@ -252,7 +247,7 @@ private fun TvTransport(state: ImmersivePlayerState, actions: ImmersivePlayerAct
             size = 44.dp, tint = if (state.shuffle) TvAccent else dim, onClick = actions.toggleShuffle)
         TvIconButton(Icons.Default.SkipPrevious, stringResource(R.string.immersive_player_previous), size = 52.dp, onClick = actions.previous)
         TvIconButton(
-            if (state.playing) Icons.Default.Pause else Icons.Default.PlayArrow,
+            if (state.playing) Papicons.Pause else Papicons.Play,
             stringResource(if (state.playing) R.string.immersive_player_pause else R.string.immersive_player_play),
             size = 68.dp, tint = Color.Black, base = Color.White, modifier = Modifier.focusRequester(playFocus), onClick = actions.playPause,
         )
@@ -269,7 +264,7 @@ private fun TvTransport(state: ImmersivePlayerState, actions: ImmersivePlayerAct
             size = 44.dp, tint = if (repeatOn) TvAccent else dim, onClick = actions.cycleRepeat,
         )
         if (!state.isEpisode) TvIconButton(
-            if (state.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+            if (state.liked) Papicons.Heart else Papicons.Heart,
             stringResource(if (state.liked) R.string.immersive_player_unlike else R.string.immersive_player_like),
             size = 44.dp, tint = if (state.liked) TvAccent else dim, onClick = actions.toggleLike,
         )

@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.animatedRow
 import com.music.spotui.ui.theme.AppText
 
@@ -23,9 +24,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SwipeToDismissBox
 import androidx.compose.material3.SwipeToDismissBoxValue
@@ -78,7 +76,7 @@ fun QueueScreen(navController: NavController) {
                 .padding(16.dp, 8.dp)
         ) {
             Icon(
-                imageVector = Icons.Default.KeyboardArrowDown,
+                imageVector = Papicons.ChevronDown,
                 contentDescription = stringResource(R.string.lbl_close),
                 tint = AppText,
                 modifier = Modifier
@@ -168,7 +166,7 @@ private fun SwipeRemove(item: SongPlayer.QueueItem, content: @Composable () -> U
                     .background(Color(0xFF7A1F1F))
                     .padding(horizontal = 24.dp),
             ) {
-                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.lbl_remove), tint = AppText)
+                Icon(Papicons.Trash, contentDescription = stringResource(R.string.lbl_remove), tint = AppText)
             }
         },
         content = { content() }

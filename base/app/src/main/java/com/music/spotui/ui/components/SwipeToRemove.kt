@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppText
 
 import androidx.compose.animation.core.Animatable
@@ -13,8 +14,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -65,7 +64,7 @@ fun SwipeToRemove(key: Any, onRemove: () -> Unit, content: @Composable () -> Uni
                 modifier = Modifier.matchParentSize()
                     .background(if (armed) Color(0xFFE22134) else Color(0xFFE22134).copy(alpha = 0.6f)),
             ) {
-                Icon(Icons.Outlined.DeleteOutline, stringResource(R.string.lbl_download_remove), tint = AppText,
+                Icon(Papicons.Trash, stringResource(R.string.lbl_download_remove), tint = AppText,
                     modifier = Modifier.padding(horizontal = 24.dp).size(26.dp))
             }
         }

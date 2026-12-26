@@ -10,6 +10,7 @@
  */
 package com.music.spotui.ui.immersive.player
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -28,8 +29,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -157,7 +156,7 @@ fun ImmersiveMiniPlayer(modifier: Modifier = Modifier) {
                 // Play and pause swap as in the full player.
                 com.music.spotui.ui.components.GlyphSwap(playing) { on ->
                     Icon(
-                        imageVector = if (on) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        imageVector = if (on) Papicons.Pause else Papicons.Play,
                         contentDescription = stringResource(if (on) R.string.immersive_player_pause else R.string.immersive_player_play),
                         tint = Immersive.Text,
                         modifier = Modifier.size(GLYPH_SIZE),

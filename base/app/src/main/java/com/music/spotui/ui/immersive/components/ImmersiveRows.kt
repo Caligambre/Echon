@@ -4,6 +4,7 @@
  */
 package com.music.spotui.ui.immersive.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.secondaryClick
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -20,10 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -121,7 +119,7 @@ fun ImmersiveSongRow(
                 Box(Modifier.width(TrackNumberWidth).height(RowCover), contentAlignment = Alignment.Center) {
                     if (current) {
                         Icon(
-                            imageVector = if (playing) Icons.Rounded.GraphicEq else Icons.Rounded.PlayArrow,
+                            imageVector = if (playing) Icons.Rounded.GraphicEq else Papicons.Play,
                             contentDescription = stringResource(R.string.immersive_shell_now_playing),
                             tint = Immersive.Accent,
                             modifier = Modifier.size(22.dp),
@@ -148,7 +146,7 @@ fun ImmersiveSongRow(
             trailing?.invoke()
             Spacer(Modifier.width(8.dp))
             Icon(
-                Icons.Rounded.Star,
+                Papicons.Star,
                 contentDescription = stringResource(R.string.liked_song),
                 tint = Immersive.Accent,
                 modifier = Modifier.size(18.dp),
@@ -291,7 +289,7 @@ fun ImmersiveMoreButton(
         contentAlignment = Alignment.Center,
     ) {
         Icon(
-            Icons.Rounded.MoreVert,
+            Papicons.DotsVertical,
             contentDescription = stringResource(R.string.immersive_shell_more),
             tint = tint,
             modifier = Modifier.size(iconSize),

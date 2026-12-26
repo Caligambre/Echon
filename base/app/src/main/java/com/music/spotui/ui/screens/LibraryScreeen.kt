@@ -1,12 +1,12 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.cappedPageWidth
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
 import com.music.spotui.ui.theme.AppAccent
 
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.PushPin
 import com.music.spotui.ui.components.SearchClearButton
 import com.music.spotui.ui.components.pressable
@@ -44,9 +44,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -185,7 +182,7 @@ fun LibraryScreen(navController: NavController) {
                 modifier = Modifier.pressable(0.96f) { creating = true }.padding(end = 14.dp).size(22.dp),
             )
             Icon(
-                imageVector = Icons.Default.Search,
+                imageVector = Papicons.Search,
                 contentDescription = stringResource(R.string.lbl_library_search_hint),
                 tint = if (searchActive) Color(AppPalette.toArgb()) else AppText,
                 modifier = Modifier.pressable(0.96f) {
@@ -208,7 +205,7 @@ fun LibraryScreen(navController: NavController) {
                 if (avatar.isNotBlank()) {
                     AccountAvatar(avatar, 34.dp)
                 } else {
-                    Icon(Icons.Default.Person, contentDescription = stringResource(R.string.lbl_account), tint = AppText, modifier = Modifier.size(20.dp))
+                    Icon(Papicons.User, contentDescription = stringResource(R.string.lbl_account), tint = AppText, modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -256,7 +253,7 @@ fun LibraryScreen(navController: NavController) {
                     .background(tone(0xFF252525))
                     .padding(horizontal = 12.dp),
             ) {
-                Icon(Icons.Default.Search, contentDescription = null, tint = Color(0xFF888888), modifier = Modifier.size(18.dp))
+                Icon(Papicons.Search, contentDescription = null, tint = Color(0xFF888888), modifier = Modifier.size(18.dp))
                 val searchFocus = remember { FocusRequester() }
                 BasicTextField(
                     value = searchQuery,
@@ -582,7 +579,7 @@ fun SumUpLibraryScreen(
                         Text(text = entry.subtitle, color = AppMuted, fontSize = 12.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                if (hasMenu) Icon(Icons.Default.MoreVert, stringResource(R.string.lbl_more),
+                if (hasMenu) Icon(Papicons.DotsVertical, stringResource(R.string.lbl_more),
                     tint = AppMuted, modifier = Modifier.size(com.music.spotui.ui.components.MinTouch).clip(CircleShape).clickable { itemMenu = entry }.padding(12.dp))
             }
         }
@@ -919,7 +916,7 @@ private fun AccountSheet(
                     contentAlignment = Alignment.Center
                 ) {
                     if (account.imageUrl.isNotBlank()) AccountAvatar(account.imageUrl, 56.dp)
-                    else Icon(Icons.Default.Person, contentDescription = null, tint = AppText, modifier = Modifier.size(30.dp))
+                    else Icon(Papicons.User, contentDescription = null, tint = AppText, modifier = Modifier.size(30.dp))
                 }
                 Spacer(modifier = Modifier.width(14.dp))
                 Column {
@@ -985,7 +982,7 @@ private fun LibrarySortSheet(onDismiss: () -> Unit) {
                     val selected = LibraryOrder.sort == sort
                     Text(stringResource(sortLabel(sort)), color = if (selected) com.music.spotui.ui.theme.AppAccent else AppText,
                         fontSize = 16.sp, modifier = Modifier.weight(1f))
-                    if (selected) Icon(Icons.Default.Check, contentDescription = null, tint = com.music.spotui.ui.theme.AppAccent, modifier = Modifier.size(20.dp))
+                    if (selected) Icon(Papicons.Check, contentDescription = null, tint = com.music.spotui.ui.theme.AppAccent, modifier = Modifier.size(20.dp))
                 }
             }
             Text(stringResource(R.string.library_reorder_hint), color = AppMuted, fontSize = 13.sp,

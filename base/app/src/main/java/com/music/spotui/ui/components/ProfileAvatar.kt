@@ -1,13 +1,12 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppText
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -47,6 +46,6 @@ fun ProfileAvatar(url: String?, name: String?, size: Dp, modifier: Modifier = Mo
     val color = Color(AVATAR_COLORS[(label.hashCode() and Int.MAX_VALUE) % AVATAR_COLORS.size])
     Box(modifier.size(size).clip(CircleShape).background(color), contentAlignment = Alignment.Center) {
         if (letter != null) Text(letter.toString(), color = AppText, fontSize = (size.value * 0.42f).sp, fontWeight = FontWeight.Bold)
-        else Icon(Icons.Filled.Person, contentDescription = null, tint = AppText, modifier = Modifier.size(size * 0.55f))
+        else Icon(Papicons.User, contentDescription = null, tint = AppText, modifier = Modifier.size(size * 0.55f))
     }
 }

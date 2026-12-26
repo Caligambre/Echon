@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,10 +22,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.RotateLeft
 import androidx.compose.material.icons.filled.RotateRight
-import androidx.compose.material.icons.outlined.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -247,7 +246,7 @@ fun PodcastPlayerScreen(navController: NavController) {
                     )
                 }
                 Icon(
-                    Icons.Default.MoreVert,
+                    Papicons.DotsVertical,
                     contentDescription = stringResource(R.string.episode_options),
                     tint = Color.White,
                     modifier = Modifier.size(24.dp).pressable(0.9f) { showMenu = true },
@@ -342,7 +341,7 @@ fun PodcastPlayerScreen(navController: NavController) {
                 }
                 SkipIcon(back = false)
                 Icon(
-                    Icons.Outlined.Timer,
+                    Papicons.Clock,
                     contentDescription = stringResource(R.string.player_sleep_timer),
                     tint = if (SongPlayer.sleepEndsAt.value != null) AppAccent else Color.White,
                     modifier = Modifier.size(26.dp).pressable(0.9f) { showSleep = true },

@@ -1,5 +1,6 @@
 package com.music.spotui.extensions
 
+import com.music.spotui.ui.icons.Papicons
 import android.annotation.SuppressLint
 import android.graphics.Bitmap
 import android.os.Message
@@ -21,9 +22,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -149,12 +147,12 @@ private fun AuthPage(current: ExtensionAuth.Open) {
         if (visible) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 IconButton(onClick = { ExtensionAuth.finish(current, null, "closed") }) {
-                    Icon(Icons.Rounded.Close, stringResource(R.string.ext_auth_close), tint = AppText)
+                    Icon(Papicons.Cross, stringResource(R.string.ext_auth_close), tint = AppText)
                 }
                 Column(Modifier.weight(1f)) {
                     Text(stringResource(R.string.ext_auth_title, name), color = AppText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Lock, null, tint = AppMuted, modifier = Modifier.padding(end = 4.dp))
+                        Icon(Papicons.Lock, null, tint = AppMuted, modifier = Modifier.padding(end = 4.dp))
                         Text(host, color = AppMuted, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                 }

@@ -4,6 +4,7 @@
  */
 package com.music.spotui.ui.immersive.screens
 
+import com.music.spotui.ui.icons.Papicons
 import android.annotation.SuppressLint
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
@@ -25,8 +26,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material.icons.rounded.Verified
@@ -353,7 +352,7 @@ private fun ArtistOverviewContent(
                         containerColor = Color.White,
                     )
                     if (onSpotify) ImmersiveCircleButton(
-                        icon = if (isFollowing) Icons.Rounded.Check else Icons.Rounded.PersonAdd,
+                        icon = if (isFollowing) Papicons.Check else Icons.Rounded.PersonAdd,
                         contentDescription = stringResource(if (isFollowing) R.string.immersive_detail_unfollow else R.string.immersive_detail_follow),
                         onClick = {
                             val on = !(SongPlayer.library["spotify:artist:${overview.id}"] ?: following)
@@ -486,7 +485,7 @@ private fun ArtistOverviewContent(
             onBack = { navController.navigateUp() },
             actions = {
                 if (onSpotify) ImmersiveBarAction(
-                    icon = Icons.Rounded.MoreHoriz,
+                    icon = Papicons.DotsHorizontal,
                     contentDescription = stringResource(R.string.lbl_more),
                     onClick = { showArtistMenu = true },
                 )

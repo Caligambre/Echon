@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.wideClickable
 import com.music.spotui.ui.theme.headerTint
 import com.music.spotui.ui.theme.AppText
@@ -24,10 +25,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -259,7 +256,7 @@ private fun Header(
                 .clip(CircleShape)
                 .background(Color.Black.copy(alpha = 0.35f)),
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = Color.White)
+            Icon(Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = Color.White)
         }
         Row(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
             GlideImage(
@@ -303,7 +300,7 @@ private fun Header(
                 verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(start = 16.dp, top = 12.dp),
             ) {
-                Icon(Icons.Default.Star, contentDescription = null, tint = AppText.copy(alpha = 0.8f), modifier = Modifier.size(16.dp))
+                Icon(Papicons.Star, contentDescription = null, tint = AppText.copy(alpha = 0.8f), modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
                 Text(
                     text = String.format(java.util.Locale.getDefault(), "%.1f", rating),
@@ -334,7 +331,7 @@ private fun FollowPill(following: Boolean, onClick: () -> Unit) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (following) {
-                Icon(Icons.Default.Check, contentDescription = null, tint = AppText, modifier = Modifier.size(16.dp))
+                Icon(Papicons.Check, contentDescription = null, tint = AppText, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(6.dp))
             }
             Text(
@@ -446,7 +443,7 @@ private fun EpisodeRow(
                         Spacer(Modifier.width(6.dp))
                     }
                     if (finished) {
-                        Icon(Icons.Default.Check, contentDescription = null, tint = AppAccent, modifier = Modifier.size(14.dp))
+                        Icon(Papicons.Check, contentDescription = null, tint = AppAccent, modifier = Modifier.size(14.dp))
                         Spacer(Modifier.width(4.dp))
                         Text(stringResource(R.string.episode_marked_played), color = AppText.copy(alpha = 0.6f), fontSize = 12.sp)
                         Spacer(Modifier.width(6.dp))
@@ -483,7 +480,7 @@ private fun EpisodeRow(
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp),
         ) {
             Icon(
-                Icons.Default.MoreVert,
+                Papicons.DotsVertical,
                 contentDescription = stringResource(R.string.episode_options),
                 tint = AppText.copy(alpha = 0.8f),
                 modifier = Modifier.size(22.dp).pressable(0.9f, onClick = onMenu),

@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.player
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -30,16 +31,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Devices
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RotateLeft
 import androidx.compose.material.icons.rounded.RotateRight
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.StarBorder
-import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -218,14 +211,14 @@ fun ImmersivePodcastPlayer(navController: NavController) {
         }
         Spacer(Modifier.width(10.dp))
         CircleGlyph(
-            icon = if (saved) Icons.Rounded.Star else Icons.Rounded.StarBorder,
+            icon = if (saved) Papicons.Star else Papicons.Star,
             contentDescription = stringResource(if (saved) R.string.immersive_player_unlike else R.string.immersive_player_like),
             onClick = { SongPlayer.setSaved(uri, !saved) },
             active = saved,
         )
         Spacer(Modifier.width(8.dp))
         CircleGlyph(
-            icon = Icons.Rounded.MoreHoriz,
+            icon = Papicons.DotsHorizontal,
             contentDescription = stringResource(R.string.episode_options),
             onClick = { showMenu = true },
         )
@@ -249,19 +242,19 @@ fun ImmersivePodcastPlayer(navController: NavController) {
         ) {
             SpeedChip(label = stringResource(R.string.player_speed_chip, speedLabel(SongPlayer.speed.value)), onClick = { showSpeed = true })
             BottomGlyph(
-                icon = Icons.Rounded.Timer,
+                icon = Papicons.Clock,
                 contentDescription = stringResource(R.string.player_sleep_timer),
                 onClick = { showSleep = true },
                 highlighted = SongPlayer.sleepEndsAt.value != null,
             )
             BottomGlyph(
-                icon = Icons.Rounded.Devices,
+                icon = Papicons.MultiplesScreens,
                 contentDescription = stringResource(R.string.immersive_player_devices),
                 onClick = { showDevices = true },
                 highlighted = state.deviceName != null,
             )
             BottomGlyph(
-                icon = Icons.AutoMirrored.Rounded.QueueMusic,
+                icon = Papicons.Playlist,
                 contentDescription = stringResource(R.string.immersive_player_queue),
                 onClick = { showQueue = true },
             )
@@ -427,7 +420,7 @@ private fun PodcastTransportRow(
             }
         } else {
             TransportButton(
-                icon = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                icon = if (isPlaying) Papicons.Pause else Papicons.Play,
                 contentDescription = stringResource(if (isPlaying) R.string.immersive_player_pause else R.string.immersive_player_play),
                 size = 88.dp,
                 touchSize = playTouch,

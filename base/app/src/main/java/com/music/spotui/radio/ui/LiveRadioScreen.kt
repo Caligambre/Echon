@@ -1,5 +1,6 @@
 package com.music.spotui.radio.ui
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -19,8 +20,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -157,7 +156,7 @@ fun LiveRadioScreen(navController: NavController) {
             modifier = Modifier.statusBarsPadding().padding(12.dp).size(40.dp).clip(CircleShape)
                 .background(AppBackground.copy(alpha = 0.4f)).pressable { navController.navigateUp() },
         ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText)
+            Icon(Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText)
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.music.spotui.ui.look
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -27,21 +28,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.FastForward
 import androidx.compose.material.icons.rounded.FastRewind
-import androidx.compose.material.icons.rounded.FormatListBulleted
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.LibraryMusic
 import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Speaker
-import androidx.compose.material.icons.rounded.StarOutline
-import androidx.compose.material.icons.rounded.VolumeDown
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -237,7 +226,7 @@ private fun Glyph(res: Int, size: Dp, tint: Color = Color.White) =
 @Composable
 private fun PlayGlyph(playing: Boolean, size: Dp, tint: Color) {
     Crossfade(playing, animationSpec = tween(150), label = "playGlyph") {
-        Glyph(if (it) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, size, tint)
+        Glyph(if (it) Papicons.Pause else Papicons.Play, size, tint)
     }
 }
 
@@ -377,10 +366,10 @@ private fun ClassicPlayer(playing: Boolean, phases: DemoPhases, modifier: Modifi
     ) {
         Spacer(Modifier.height(40.dp))
         Row(Modifier.fillMaxWidth().height(36.dp), verticalAlignment = Alignment.CenterVertically) {
-            Glyph(Icons.Rounded.KeyboardArrowDown, 30.dp)
+            Glyph(Papicons.ChevronDown, 30.dp)
             Text(DemoSong.ALBUM, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans,
                 textAlign = TextAlign.Center, modifier = Modifier.weight(1f).padding(horizontal = 8.dp))
-            Glyph(Icons.Rounded.MoreVert, 24.dp)
+            Glyph(Papicons.DotsVertical, 24.dp)
         }
         Spacer(Modifier.height(24.dp + 312.dp + 40.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -409,7 +398,7 @@ private fun ClassicPlayer(playing: Boolean, phases: DemoPhases, modifier: Modifi
             Spacer(Modifier.weight(1f))
             Glyph(R.drawable.ic_share, 20.dp, Color.White.copy(alpha = 0.8f))
             Spacer(Modifier.width(24.dp))
-            Glyph(Icons.Rounded.QueueMusic, 22.dp, Color.White.copy(alpha = 0.8f))
+            Glyph(Papicons.Playlist, 22.dp, Color.White.copy(alpha = 0.8f))
         }
     }
 }
@@ -462,12 +451,12 @@ private fun ClassicLyricsCard(clock: DemoClock, phases: DemoPhases, open: () -> 
         Column(Modifier.fillMaxSize().padding(horizontal = 24.dp).graphicsLayer { alpha = (lyrics() * 2f - 0.6f).coerceIn(0f, 1f) }) {
             Spacer(Modifier.height(40.dp))
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Glyph(Icons.Rounded.KeyboardArrowDown, 30.dp)
+                Glyph(Papicons.ChevronDown, 30.dp)
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                     Text(DemoSong.TITLE, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold, fontFamily = AppSans)
                     Text(DemoSong.ARTIST, color = Color.White.copy(alpha = 0.75f), fontSize = 13.sp, fontFamily = AppSans)
                 }
-                Glyph(Icons.Rounded.MoreVert, 24.dp)
+                Glyph(Papicons.DotsVertical, 24.dp)
             }
             Spacer(Modifier.height(36.dp))
             Box(Modifier.fillMaxWidth().weight(1f).clipToBounds()) {
@@ -599,7 +588,7 @@ private fun ImmersiveTabs(modifier: Modifier) {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             listOf(
-                Icons.Rounded.Home to R.string.lbl_tab_home,
+                Papicons.Home to R.string.lbl_tab_home,
                 Icons.Rounded.LibraryMusic to R.string.lbl_tab_library,
             ).forEachIndexed { i, (icon, label) ->
                 val tint = if (i == 0) Color.White else Color.White.copy(alpha = 0.7f)
@@ -615,7 +604,7 @@ private fun ImmersiveTabs(modifier: Modifier) {
         Box(
             Modifier.size(62.dp).background(Glass.copy(alpha = 0.9f), CircleShape).border(1.dp, Color.White.copy(alpha = 0.12f), CircleShape),
             contentAlignment = Alignment.Center,
-        ) { Glyph(Icons.Rounded.Search, 26.dp) }
+        ) { Glyph(Papicons.Search, 26.dp) }
     }
 }
 
@@ -651,9 +640,9 @@ private fun ImmersivePlayer(clock: DemoClock, phases: DemoPhases, still: Boolean
                 Text(DemoSong.TITLE, style = text, fontSize = 20.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
                 Text(DemoSong.ARTIST, style = text, color = Color.White.copy(alpha = 0.62f), fontSize = 20.sp, maxLines = 1)
             }
-            GlassDisc(Icons.Rounded.StarOutline)
+            GlassDisc(Papicons.Star)
             Spacer(Modifier.width(10.dp))
-            GlassDisc(Icons.Rounded.MoreHoriz)
+            GlassDisc(Papicons.DotsHorizontal)
         }
         // The lyrics, under the cover gone up to the corner.
         Box(Modifier.fillMaxSize().graphicsLayer { alpha = lyrics() }) {
@@ -662,9 +651,9 @@ private fun ImmersivePlayer(clock: DemoClock, phases: DemoPhases, still: Boolean
                     Text(DemoSong.TITLE, style = text, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(DemoSong.ARTIST, style = text, color = Color.White.copy(alpha = 0.62f), fontSize = 15.sp, maxLines = 1)
                 }
-                GlassDisc(Icons.Rounded.StarOutline)
+                GlassDisc(Papicons.Star)
                 Spacer(Modifier.width(10.dp))
-                GlassDisc(Icons.Rounded.MoreHoriz)
+                GlassDisc(Papicons.DotsHorizontal)
             }
             ImmersiveLyrics(clock, phases, Modifier.padding(top = 112.dp, start = 24.dp - GLOW_ROOM, end = 24.dp - GLOW_ROOM).height(336.dp))
         }
@@ -680,11 +669,11 @@ private fun ImmersivePlayer(clock: DemoClock, phases: DemoPhases, still: Boolean
             }
             Spacer(Modifier.height(26.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Glyph(Icons.Rounded.VolumeDown, 18.dp, faint)
+                Glyph(Papicons.VolumeHalf, 18.dp, faint)
                 Box(Modifier.weight(1f).padding(horizontal = 8.dp)) {
                     ThinSlider(value = 0.62f, onValueChange = {}, idleHeight = 6.dp)
                 }
-                Glyph(Icons.Rounded.VolumeUp, 18.dp, faint)
+                Glyph(Papicons.Volume, 18.dp, faint)
             }
             Spacer(Modifier.height(18.dp))
             Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -695,7 +684,7 @@ private fun ImmersivePlayer(clock: DemoClock, phases: DemoPhases, still: Boolean
                 Spacer(Modifier.weight(1f))
                 Glyph(Icons.Rounded.Speaker, 22.dp, Color.White.copy(alpha = 0.85f))
                 Spacer(Modifier.weight(1f))
-                Glyph(Icons.Rounded.FormatListBulleted, 22.dp, Color.White.copy(alpha = 0.85f))
+                Glyph(Papicons.DotList, 22.dp, Color.White.copy(alpha = 0.85f))
             }
         }
     }

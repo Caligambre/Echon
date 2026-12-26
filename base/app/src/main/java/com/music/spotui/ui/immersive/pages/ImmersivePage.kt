@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.background
@@ -21,9 +22,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
@@ -213,7 +211,7 @@ internal fun ImmersiveGroupRow(
             }
             if (chevron) {
                 Spacer(Modifier.width(4.dp))
-                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = Immersive.TextTertiary, modifier = Modifier.size(22.dp))
+                Icon(Papicons.ChevronRight, null, tint = Immersive.TextTertiary, modifier = Modifier.size(22.dp))
             }
         }
     }
@@ -280,6 +278,6 @@ internal fun ImmersiveChoiceRow(
         title = title,
         detail = detail,
         onClick = onClick,
-        trailing = { Icon(Icons.Rounded.Check, null, tint = color, modifier = Modifier.size(22.dp)) },
+        trailing = { Icon(Papicons.Check, null, tint = color, modifier = Modifier.size(22.dp)) },
     )
 }

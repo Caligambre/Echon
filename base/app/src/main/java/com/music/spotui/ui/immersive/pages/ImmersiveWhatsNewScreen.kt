@@ -1,15 +1,10 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.MoreHoriz
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.remember
 import androidx.compose.ui.draw.clip
@@ -161,14 +156,14 @@ private fun WhatsNewRow(item: WhatsNewItem, onClick: () -> Unit) {
             if (date.isNotEmpty()) Text(date, style = Immersive.Caption, maxLines = 1)
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(top = 2.dp)) {
                 Icon(
-                    if (saved) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    if (saved) Papicons.Heart else Papicons.Heart,
                     contentDescription = stringResource(if (saved) R.string.immersive_detail_unsave else R.string.immersive_detail_save),
                     tint = if (saved) Immersive.Accent else Immersive.TextSecondary,
                     modifier = Modifier.clip(CircleShape).immersiveClickable(onClick = { SongPlayer.setSaved(item.uri, !saved) }, pressedScale = 0.9f)
                         .padding(6.dp).size(22.dp),
                 )
                 Icon(
-                    Icons.Rounded.MoreHoriz,
+                    Papicons.DotsHorizontal,
                     contentDescription = stringResource(R.string.immersive_shell_more),
                     tint = Immersive.TextSecondary,
                     modifier = Modifier.padding(start = 8.dp).clip(CircleShape).immersiveClickable(onClick = { menu = true }, pressedScale = 0.9f)
@@ -181,7 +176,7 @@ private fun WhatsNewRow(item: WhatsNewItem, onClick: () -> Unit) {
                         .immersiveClickable(onClick = { item.togglePlay(playback) }, pressedScale = 0.9f),
                 ) {
                     Icon(
-                        if (playback.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        if (playback.playing) Papicons.Pause else Papicons.Play,
                         contentDescription = stringResource(if (playback.playing) R.string.immersive_player_pause else R.string.immersive_player_play),
                         tint = Immersive.Page,
                         modifier = Modifier.size(24.dp),

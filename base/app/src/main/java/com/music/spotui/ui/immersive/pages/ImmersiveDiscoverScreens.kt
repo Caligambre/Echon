@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.pages
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +16,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -149,7 +149,7 @@ fun ImmersiveEpisodesScreen(navController: NavController) {
                         round = false,
                         trailing = if (e.played) ({
                             androidx.compose.material3.Icon(
-                                androidx.compose.material.icons.Icons.Rounded.Check,
+                                Papicons.Check,
                                 contentDescription = stringResource(R.string.episode_marked_played),
                                 tint = Immersive.Accent,
                                 modifier = Modifier.size(20.dp),

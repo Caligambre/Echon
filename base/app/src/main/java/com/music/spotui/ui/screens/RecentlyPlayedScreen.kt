@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.wideClickable
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
@@ -24,10 +25,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -142,7 +139,7 @@ fun RecentlyPlayedScreen(navController: NavController) {
             modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 16.dp, top = 8.dp),
         ) {
             Icon(
-                imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                imageVector = Papicons.ArrowLeft,
                 contentDescription = stringResource(R.string.lbl_back),
                 tint = AppText,
                 modifier = Modifier.wideClickable(horizontal = 8.dp, vertical = 10.dp) { navController.popBackStack() }
@@ -271,7 +268,7 @@ private fun GroupRow(group: RecentGroup, expanded: Boolean, onToggle: () -> Unit
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                Icons.Filled.KeyboardArrowDown,
+                Papicons.ChevronDown,
                 contentDescription = stringResource(
                     if (expanded) R.string.recents_collapse else R.string.recents_expand,
                 ),
@@ -329,7 +326,7 @@ private fun RecentCover(context: RecentItem, size: Dp) {
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Filled.Favorite,
+                    Papicons.Heart,
                     contentDescription = stringResource(R.string.lbl_liked_songs),
                     tint = AppText,
                     modifier = Modifier.size(13.dp),

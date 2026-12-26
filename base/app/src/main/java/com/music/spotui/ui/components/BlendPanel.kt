@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -25,8 +26,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -113,7 +112,7 @@ private fun CompactLine(info: BlendInfo, onClick: () -> Unit) {
             Box(
                 contentAlignment = Alignment.Center,
                 modifier = Modifier.size(36.dp).clip(CircleShape).background(tone(0xFF2A2A2A)).clickable { BlendInfo.share(context, link) },
-            ) { Icon(Icons.Filled.Add, contentDescription = stringResource(R.string.blend_invite_more), tint = AppText, modifier = Modifier.size(20.dp)) }
+            ) { Icon(Papicons.Add, contentDescription = stringResource(R.string.blend_invite_more), tint = AppText, modifier = Modifier.size(20.dp)) }
         }
     }
 }
@@ -201,7 +200,7 @@ private fun Members(group: BlendGroup) {
                     modifier = Modifier.width(72.dp).clip(RoundedCornerShape(8.dp)).clickable { BlendInfo.share(context, link) },
                 ) {
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.size(64.dp).clip(CircleShape).background(tone(0xFF2A2A2A))) {
-                        Icon(Icons.Filled.Add, contentDescription = null, tint = AppText, modifier = Modifier.size(28.dp))
+                        Icon(Papicons.Add, contentDescription = null, tint = AppText, modifier = Modifier.size(28.dp))
                     }
                     Text(group.inviteLabel ?: stringResource(R.string.blend_invite_more), color = AppMuted, fontSize = 12.sp,
                         maxLines = 2, textAlign = TextAlign.Center, lineHeight = 14.sp, modifier = Modifier.padding(top = 6.dp))

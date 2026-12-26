@@ -7,11 +7,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ArrowDownward
-import androidx.compose.material.icons.outlined.ArrowCircleDown
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.ErrorOutline
 import com.music.spotui.ui.icons.Papicons
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -40,7 +35,7 @@ fun DownloadBadge(status: OfflineStatus?, size: Dp = 16.dp, modifier: Modifier =
             Icon(Papicons.Download, stringResource(R.string.lbl_downloaded_desc),
                 tint = Color.Black, modifier = Modifier.size(size * 0.7f))
         }
-        OfflineStatus.Queued -> Icon(Icons.Outlined.ArrowCircleDown,
+        OfflineStatus.Queued -> Icon(Papicons.Download,
             stringResource(R.string.lbl_downloading_desc),
             tint = AppText.copy(alpha = 0.5f), modifier = modifier.size(size))
         is OfflineStatus.Downloading -> Box(contentAlignment = Alignment.Center, modifier = modifier.size(size)) {
@@ -48,7 +43,7 @@ fun DownloadBadge(status: OfflineStatus?, size: Dp = 16.dp, modifier: Modifier =
             else CircularProgressIndicator(progress = { status.progress }, color = Green, trackColor = AppText.copy(alpha = 0.2f),
                 strokeWidth = 2.dp, modifier = Modifier.size(size))
         }
-        OfflineStatus.Failed, OfflineStatus.Unavailable -> Icon(Icons.Outlined.ErrorOutline,
+        OfflineStatus.Failed, OfflineStatus.Unavailable -> Icon(Papicons.AlertCircle,
             stringResource(R.string.lbl_download_failed),
             tint = Color(0xFFE22134), modifier = modifier.size(size))
     }
@@ -70,10 +65,10 @@ fun DownloadListButton(
     Box(contentAlignment = Alignment.Center, modifier = modifier.size(maxOf(touch, 28.dp)).pressable(0.92f, onClick = onClick)
         .wrapContentSize().size(28.dp)) {
         when {
-            all -> Icon(Icons.Outlined.DeleteOutline, stringResource(R.string.lbl_download_remove),
+            all -> Icon(Papicons.Trash, stringResource(R.string.lbl_download_remove),
                 tint = AppText.copy(alpha = 0.8f), modifier = Modifier.size(28.dp))
             busy -> DownloadBadge(OfflineStatus.Downloading(if (total > 0) downloaded.toFloat() / total else -1f), size = 24.dp)
-            else -> Icon(Icons.Outlined.ArrowCircleDown, stringResource(R.string.lbl_download),
+            else -> Icon(Papicons.Download, stringResource(R.string.lbl_download),
                 tint = AppText.copy(alpha = 0.8f), modifier = Modifier.size(28.dp))
         }
     }

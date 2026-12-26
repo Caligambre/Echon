@@ -1,6 +1,6 @@
 package com.music.spotui.ui.immersive.sheets
 
-import androidx.compose.material.icons.rounded.ContentCopy
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.SongQueue
 import android.content.Context
 import android.widget.Toast
@@ -13,22 +13,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.PlaylistAdd
 import androidx.compose.material.icons.automirrored.rounded.PlaylistPlay
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.ArrowCircleDown
-import androidx.compose.material.icons.rounded.Bedtime
-import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.Devices
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Lightbulb
 import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.Radio
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.Analytics
@@ -126,7 +113,7 @@ fun ImmersiveSongOptionsSheet(
         ImmersiveSheetDivider()
 
         ImmersiveSheetRow(
-            icon = if (liked) null else Icons.Rounded.AddCircleOutline,
+            icon = if (liked) null else Papicons.Plus,
             label = stringResource(if (liked) R.string.lbl_liked_songs else R.string.lbl_like_add),
             enabled = hasId,
             leading = if (liked) ({ LikedTick() }) else null,
@@ -138,7 +125,7 @@ fun ImmersiveSongOptionsSheet(
         ImmersiveSheetRow(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.lbl_add_to_playlist), enabled = hasId) { showSavedIn = true }
         ImmersiveSheetRow(Icons.AutoMirrored.Rounded.PlaylistAdd, stringResource(R.string.context_menu_add_to_another_playlist), enabled = hasId) { showAddTo = true }
         if (onRemoveFromPlaylist != null) {
-            ImmersiveSheetRow(Icons.Rounded.DeleteOutline, stringResource(R.string.context_menu_remove_from_playlist), enabled = hasId) {
+            ImmersiveSheetRow(Papicons.Trash, stringResource(R.string.context_menu_remove_from_playlist), enabled = hasId) {
                 onDismiss()
                 onRemoveFromPlaylist()
             }
@@ -148,12 +135,12 @@ fun ImmersiveSongOptionsSheet(
                 SongQueue.add(context, song, next = true)
                 onDismiss()
             }
-            ImmersiveSheetRow(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.lbl_queue_add), enabled = SongQueue.canQueue(song)) {
+            ImmersiveSheetRow(Papicons.Playlist, stringResource(R.string.lbl_queue_add), enabled = SongQueue.canQueue(song)) {
                 SongQueue.add(context, song)
                 onDismiss()
             }
         } else if (onOpenQueue != null) {
-            ImmersiveSheetRow(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.lbl_open_queue), enabled = !isRadio) {
+            ImmersiveSheetRow(Papicons.Playlist, stringResource(R.string.lbl_open_queue), enabled = !isRadio) {
                 onDismiss()
                 onOpenQueue()
             }
@@ -181,7 +168,7 @@ fun ImmersiveSongOptionsSheet(
                 onDismiss()
             }
             else -> ImmersiveSheetRow(
-                Icons.Rounded.ArrowCircleDown, stringResource(R.string.lbl_download),
+                Papicons.Download, stringResource(R.string.lbl_download),
                 enabled = downloadKey.isNotBlank(),
                 leading = if (offline != null) ({ DownloadBadge(offline, size = 22.dp) }) else null,
             ) {
@@ -205,14 +192,14 @@ fun ImmersiveSongOptionsSheet(
             onDismiss()
             navController.navigate(albumRoute(song.album, song.singer, song.albumId))
         }
-        ImmersiveSheetRow(Icons.Rounded.Person, stringResource(R.string.lbl_open_artist), enabled = !isRadio && song.singer.isNotBlank()) {
+        ImmersiveSheetRow(Papicons.User, stringResource(R.string.lbl_open_artist), enabled = !isRadio && song.singer.isNotBlank()) {
             onDismiss()
             playerViewModel.goToArtist(song.spotifyTrackId, song.singer) { route -> navController.navigate(route) }
         }
-        ImmersiveSheetRow(Icons.Rounded.Info, stringResource(R.string.track_credits), enabled = hasId) { showCredits = true }
+        ImmersiveSheetRow(Papicons.Info, stringResource(R.string.track_credits), enabled = hasId) { showCredits = true }
         if (nowPlaying && hasId && !song.url.startsWith("episode:")) {
             if (com.music.spotui.data.preferences.GeniusPref.on)
-                ImmersiveSheetRow(Icons.Rounded.Lightbulb, stringResource(R.string.lyrics_meaning_title)) { showMeaning = true }
+                ImmersiveSheetRow(Papicons.Lightbulb, stringResource(R.string.lyrics_meaning_title)) { showMeaning = true }
         }
         if (nowPlaying && lyricsOpen) {
             // The lyrics panel's translation, the Classic look's: same model, shown under each line.
@@ -225,7 +212,7 @@ fun ImmersiveSongOptionsSheet(
                 ?.equals(target.substringBefore('-'), ignoreCase = true) == true
             // Picks lines of the lyrics shown to send as text (a long press on a line does the same).
             if (lyrics != null) {
-                ImmersiveSheetRow(Icons.Rounded.Share, stringResource(R.string.lyrics_share)) {
+                ImmersiveSheetRow(Papicons.ExternalLink, stringResource(R.string.lyrics_share)) {
                     lyricsVm.startSelecting()
                     onDismiss()
                 }
@@ -269,7 +256,7 @@ fun ImmersiveSongOptionsSheet(
         val excluded by produceState<Boolean?>(null, trackUri) {
             value = if (!hasId) null else runCatching { app.myspoti.host.android.MyspotiRuntime.api.extras.isExcludedFromTaste(listOf(trackUri)).single() }.getOrNull()
         }
-        ImmersiveSheetRow(Icons.Rounded.Block, stringResource(if (excluded == true) R.string.include_taste else R.string.exclude_taste), enabled = hasId && excluded != null) {
+        ImmersiveSheetRow(Papicons.CrossCircle, stringResource(if (excluded == true) R.string.include_taste else R.string.exclude_taste), enabled = hasId && excluded != null) {
             val exclude = excluded != true
             app.myspoti.host.android.MyspotiRuntime.scope.launch {
                 runCatching { app.myspoti.host.android.MyspotiRuntime.api.extras.setExcludedFromTaste(trackUri, exclude) }
@@ -285,7 +272,7 @@ fun ImmersiveSongOptionsSheet(
                 artist to api.extras.isArtistBanned(listOf(artist)).single()
             }.getOrNull()
         }
-        ImmersiveSheetRow(Icons.Rounded.Block, stringResource(if (artistBan?.second == true) R.string.artist_unban else R.string.artist_ban), enabled = artistBan != null) {
+        ImmersiveSheetRow(Papicons.CrossCircle, stringResource(if (artistBan?.second == true) R.string.artist_unban else R.string.artist_ban), enabled = artistBan != null) {
             val (artist, banned) = artistBan ?: return@ImmersiveSheetRow
             app.myspoti.host.android.MyspotiRuntime.scope.launch {
                 runCatching { app.myspoti.host.android.MyspotiRuntime.api.extras.setArtistBanned(artist, !banned) }
@@ -299,7 +286,7 @@ fun ImmersiveSongOptionsSheet(
             val saved by produceState<Boolean?>(null, episodeUri) {
                 value = runCatching { app.myspoti.host.android.MyspotiRuntime.api.library.contains(listOf(episodeUri)).single() }.getOrNull()
             }
-            ImmersiveSheetRow(Icons.Rounded.Bookmark, stringResource(if (saved == true) R.string.episode_unsave else R.string.episode_save), enabled = saved != null) {
+            ImmersiveSheetRow(Papicons.Bookmark, stringResource(if (saved == true) R.string.episode_unsave else R.string.episode_save), enabled = saved != null) {
                 val save = saved != true
                 app.myspoti.host.android.MyspotiRuntime.scope.launch {
                     runCatching { app.myspoti.host.android.MyspotiRuntime.api.podcasts.setEpisodeSaved(episodeUri, save) }
@@ -318,14 +305,14 @@ fun ImmersiveSongOptionsSheet(
                 navController.navigate(com.music.spotui.ui.navigation.Routes.Equalizer.route)
             }
         }
-        ImmersiveSheetRow(Icons.Rounded.Share, stringResource(R.string.lbl_share), enabled = hasId || isRadio) {
+        ImmersiveSheetRow(Papicons.ExternalLink, stringResource(R.string.lbl_share), enabled = hasId || isRadio) {
             if (isRadio) com.music.spotui.radio.RadioPlayer.share(context)
             else ShareItem.show(ShareTarget("spotify:track:${song.spotifyTrackId}", song.title, song.singer, song.coverUri))
             onDismiss()
         }
         if (nowPlaying) {
             ImmersiveSheetRow(
-                Icons.Rounded.Bedtime,
+                Papicons.Moon,
                 stringResource(R.string.lbl_sleep_timer),
                 tint = if (SongPlayer.sleepEndsAt.value != null) LocalImmersiveSheetTint.current.accent else null,
             ) { showSleep = true }
@@ -334,7 +321,7 @@ fun ImmersiveSongOptionsSheet(
                 ImmersiveSheetRow(Icons.Rounded.GraphicEq, stringResource(R.string.quality_sheet_title)) { showQuality = true }
             }
             if (!com.music.spotui.data.preferences.PlayerCapsulePref.shown) {
-                ImmersiveSheetRow(Icons.Rounded.Devices, stringResource(R.string.listen_on)) { showDevices = true }
+                ImmersiveSheetRow(Papicons.MultiplesScreens, stringResource(R.string.listen_on)) { showDevices = true }
             }
             ImmersiveSheetRow(Icons.Rounded.Analytics, stringResource(R.string.nerd_title)) { showNerd = true }
         }
@@ -353,6 +340,6 @@ private fun LikedTick() {
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(24.dp).background(LocalImmersiveSheetTint.current.accent, CircleShape),
     ) {
-        androidx.compose.material3.Icon(Icons.Rounded.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
+        androidx.compose.material3.Icon(Papicons.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
     }
 }

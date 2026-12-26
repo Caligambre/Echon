@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.people
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.immersive.sheets.ImmersiveAlertDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -19,14 +20,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.material.icons.rounded.PersonAdd
 import androidx.compose.material3.Text
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.TextButton
-import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -118,7 +116,7 @@ fun ImmersiveProfileScreen(navController: NavController, userId: String, userNam
                                 url = avatarUrl,
                                 modifier = Modifier.size(AvatarSize),
                                 shape = CircleShape,
-                                placeholderIcon = Icons.Rounded.Person,
+                                placeholderIcon = Papicons.User,
                             )
                             Spacer(Modifier.height(18.dp))
                             Text(
@@ -174,7 +172,7 @@ fun ImmersiveProfileScreen(navController: NavController, userId: String, userNam
                                     text = stringResource(
                                         if (f) R.string.lbl_following else R.string.lbl_follow,
                                     ),
-                                    icon = if (f) Icons.Rounded.Check else Icons.Rounded.PersonAdd,
+                                    icon = if (f) Papicons.Check else Icons.Rounded.PersonAdd,
                                     filled = !f,
                                     modifier = Modifier.widthIn(min = 170.dp),
                                     onClick = {
@@ -224,7 +222,7 @@ fun ImmersiveProfileScreen(navController: NavController, userId: String, userNam
                     val b = blocked
                     if (!me && b != null) Box {
                         com.music.spotui.ui.immersive.shell.ImmersiveBarAction(
-                            icon = Icons.Rounded.MoreHoriz,
+                            icon = Papicons.DotsHorizontal,
                             contentDescription = stringResource(R.string.profile_more_options),
                             onClick = { barMenu = true },
                         )

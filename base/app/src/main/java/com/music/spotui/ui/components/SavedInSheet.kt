@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -26,13 +27,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -124,7 +118,7 @@ fun SavedInSheet(
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.weight(1f, fill = false)) {
                     if (folder != null) Icon(
-                        Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null, tint = AppText,
+                        Papicons.ArrowLeft, contentDescription = null, tint = AppText,
                         modifier = Modifier.padding(end = 12.dp).size(24.dp).clickable { folders.removeAt(folders.lastIndex) },
                     )
                     Text(folder?.second ?: stringResource(R.string.lbl_already_in), color = AppText,
@@ -203,7 +197,7 @@ fun SavedInSheet(
                                 Brush.linearGradient(listOf(Color(0xFF4A39EA), Color(0xFF868AE1)))
                             ),
                     ) {
-                        Icon(Icons.Default.Favorite, contentDescription = null, tint = AppText, modifier = Modifier.size(20.dp))
+                        Icon(Papicons.Heart, contentDescription = null, tint = AppText, modifier = Modifier.size(20.dp))
                     }
                 },
             ) {
@@ -295,13 +289,13 @@ private fun FolderRow(name: String, subtitle: String, onOpen: () -> Unit) {
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(48.dp).clip(RoundedCornerShape(4.dp)).background(tone(0xFF333333)),
         ) {
-            Icon(Icons.Outlined.Folder, contentDescription = null, tint = AppMuted, modifier = Modifier.size(24.dp))
+            Icon(Papicons.Folder, contentDescription = null, tint = AppMuted, modifier = Modifier.size(24.dp))
         }
         Column(Modifier.padding(start = 12.dp).weight(1f)) {
             Text(name, color = AppText, fontSize = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(subtitle, color = AppMuted, fontSize = 13.sp, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
         }
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = AppMuted)
+        Icon(Papicons.ChevronRight, contentDescription = null, tint = AppMuted)
     }
 }
 
@@ -335,9 +329,9 @@ private fun SavedInRow(
             }
         }
         if (saved) {
-            Icon(Icons.Default.CheckCircle, contentDescription = stringResource(R.string.lbl_saved), tint = SpotifyGreen, modifier = Modifier.size(26.dp))
+            Icon(Papicons.CheckCircle, contentDescription = stringResource(R.string.lbl_saved), tint = SpotifyGreen, modifier = Modifier.size(26.dp))
         } else {
-            Icon(Icons.Default.Add, contentDescription = stringResource(R.string.lbl_new_playlist), tint = AppMuted, modifier = Modifier.size(26.dp))
+            Icon(Papicons.Add, contentDescription = stringResource(R.string.lbl_new_playlist), tint = AppMuted, modifier = Modifier.size(26.dp))
         }
     }
 }

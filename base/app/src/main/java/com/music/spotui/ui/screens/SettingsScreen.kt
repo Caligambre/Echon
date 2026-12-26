@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.data.preferences.TransitionPref.Mode as TransitionMode
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
@@ -31,10 +32,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -84,12 +81,12 @@ fun SettingsScreen(navController: NavController) {
     Column(Modifier.fillMaxSize().background(AppBackground).statusBarsPadding()) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth().padding(4.dp)) {
             IconButton(onClick = { if (sub != null) sub = null else navController.popBackStack() }) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.lbl_back), tint = AppText)
+                Icon(Papicons.ArrowLeft, contentDescription = stringResource(R.string.lbl_back), tint = AppText)
             }
             Text(stringResource(if (sub == SUB_TRANSITIONS) R.string.settings_transitions_title else R.string.settings_screen_title),
                 color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             if (sub == null) IconButton(onClick = { query = if (query == null) "" else null }) {
-                Icon(androidx.compose.material.icons.Icons.Default.Search, contentDescription = stringResource(R.string.settings_search), tint = AppText)
+                Icon(Papicons.Search, contentDescription = stringResource(R.string.settings_search), tint = AppText)
             }
         }
         // The search button: a field over the tabs, the rows of every tab it finds; a tap opens its tab.
@@ -98,7 +95,7 @@ fun SettingsScreen(navController: NavController) {
             androidx.compose.material3.OutlinedTextField(
                 value = q, onValueChange = { query = it }, singleLine = true,
                 placeholder = { Text(stringResource(R.string.settings_search_hint), color = AppMuted) },
-                leadingIcon = { Icon(androidx.compose.material.icons.Icons.Default.Search, null, tint = AppMuted) },
+                leadingIcon = { Icon(Papicons.Search, null, tint = AppMuted) },
                 shape = RoundedCornerShape(24.dp),
                 colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
                     focusedTextColor = AppText, unfocusedTextColor = AppText, focusedBorderColor = com.music.spotui.ui.theme.AppAccent,
@@ -638,7 +635,7 @@ private fun TransitionsLink(onOpen: () -> Unit) {
             },
             color = com.music.spotui.ui.theme.AppAccent, fontSize = 14.sp, modifier = Modifier.padding(start = 12.dp),
         )
-        Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = AppMuted)
+        Icon(Papicons.ChevronRight, contentDescription = null, tint = AppMuted)
     }
 }
 
@@ -1007,7 +1004,7 @@ private fun LanguageRow() {
                         if (tag == com.music.spotui.data.AppLanguage.SYSTEM)
                             Text(stringResource(R.string.language_auto_detail), color = AppMuted, fontSize = 12.sp)
                     }
-                    if (selected) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.Check, null, tint = com.music.spotui.ui.theme.AppAccent)
+                    if (selected) androidx.compose.material3.Icon(Papicons.Check, null, tint = com.music.spotui.ui.theme.AppAccent)
                 }
             }
         }
@@ -1057,7 +1054,7 @@ private fun LyricsTranslationRow() {
                     }.padding(horizontal = 20.dp, vertical = 8.dp),
                 ) {
                     Text(label(tag), color = if (selected) com.music.spotui.ui.theme.AppAccent else AppText, fontSize = 16.sp, modifier = Modifier.weight(1f))
-                    if (selected) androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.Default.Check, null, tint = com.music.spotui.ui.theme.AppAccent)
+                    if (selected) androidx.compose.material3.Icon(Papicons.Check, null, tint = com.music.spotui.ui.theme.AppAccent)
                 }
             }
         }

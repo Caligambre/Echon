@@ -12,6 +12,7 @@
  */
 package com.music.spotui.ui.immersive.player
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateContentSize
@@ -38,14 +39,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.VolumeDown
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Repeat
 import androidx.compose.material.icons.rounded.RepeatOne
 import androidx.compose.material.icons.rounded.Shuffle
@@ -260,7 +254,7 @@ internal fun TransportRow(
             }
         } else {
             TransportGlyph(
-                icon = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                icon = if (isPlaying) Papicons.Pause else Papicons.Play,
                 contentDescription = stringResource(if (isPlaying) R.string.immersive_player_pause else R.string.immersive_player_play),
                 size = playSize,
                 touchSize = playTouch,
@@ -329,7 +323,7 @@ internal fun VolumeRow(volume: PlayerVolume) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeDown,
+            Papicons.VolumeHalf,
             contentDescription = stringResource(R.string.immersive_player_volume_down),
             tint = LocalPlayerTint.current.copy(alpha = 0.5f),
             modifier = Modifier.size(20.dp),
@@ -345,7 +339,7 @@ internal fun VolumeRow(volume: PlayerVolume) {
         )
         Spacer(Modifier.width(10.dp))
         Icon(
-            Icons.AutoMirrored.Rounded.VolumeUp,
+            Papicons.Volume,
             contentDescription = stringResource(R.string.immersive_player_volume_up),
             tint = LocalPlayerTint.current.copy(alpha = 0.5f),
             modifier = Modifier.size(20.dp),
@@ -529,7 +523,7 @@ internal fun PlayerActionRow(
                 Pill {
                     if (modes) {
                         PillSegment(
-                            icon = if (smartEnabled) Icons.Rounded.AutoAwesome else Icons.Rounded.Shuffle,
+                            icon = if (smartEnabled) Papicons.Sparkles else Icons.Rounded.Shuffle,
                             contentDescription = stringResource(
                                 when {
                                     smartEnabled -> R.string.smart_shuffle_title
@@ -559,7 +553,7 @@ internal fun PlayerActionRow(
                         PillDivider()
                     }
                     PillSegment(
-                        icon = Icons.Rounded.Devices,
+                        icon = Papicons.MultiplesScreens,
                         contentDescription = stringResource(R.string.immersive_player_devices),
                         onClick = onOpenDevices,
                         highlighted = deviceActive,
@@ -570,7 +564,7 @@ internal fun PlayerActionRow(
             }
             Box(Modifier.align(Alignment.CenterEnd)) {
                 BottomGlyph(
-                    icon = Icons.AutoMirrored.Rounded.QueueMusic,
+                    icon = Papicons.Playlist,
                     contentDescription = stringResource(if (queueOpen) R.string.immersive_player_queue_close else R.string.immersive_player_queue),
                     onClick = onToggleQueue,
                     highlighted = queueOpen,

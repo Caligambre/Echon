@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.secondaryClick
 import com.music.spotui.ui.look.lastPress
 import com.music.spotui.ui.look.tapTime
@@ -52,12 +53,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.OpenInFull
-import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.rounded.Abc
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -555,7 +551,7 @@ fun LyricsScreen(
                     interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClose,
                 ),
             ) {
-                Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.lbl_lyrics_close), tint = palette.highlight, modifier = Modifier.size(32.dp))
+                Icon(Papicons.ChevronDown, contentDescription = stringResource(R.string.lbl_lyrics_close), tint = palette.highlight, modifier = Modifier.size(32.dp))
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.weight(1f)) {
                 Text(title, color = palette.highlight, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -568,7 +564,7 @@ fun LyricsScreen(
                         interactionSource = remember { MutableInteractionSource() }, indication = null,
                     ) { meaningOpen = true },
                 ) {
-                    Icon(Icons.Outlined.Lightbulb, contentDescription = stringResource(R.string.lyrics_meaning_title), tint = palette.highlight)
+                    Icon(Papicons.Lightbulb, contentDescription = stringResource(R.string.lyrics_meaning_title), tint = palette.highlight)
                 }
                 if (meaningOpen) com.music.spotui.ui.components.AboutSheet(m, palette.background) { meaningOpen = false }
             }
@@ -579,7 +575,7 @@ fun LyricsScreen(
                         interactionSource = remember { MutableInteractionSource() }, indication = null,
                     ) { menu = true },
                 ) {
-                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.lbl_more), tint = palette.highlight)
+                    Icon(Papicons.DotsVertical, contentDescription = stringResource(R.string.lbl_more), tint = palette.highlight)
                 }
                 LyricsMenu(
                     expanded = menu,
@@ -751,7 +747,7 @@ private fun LyricsMenu(
                     Text(stringResource(if (words) R.string.lyrics_word_sync_on else R.string.lyrics_word_sync_off), fontSize = 12.sp, color = Color.Gray)
                 }
             },
-            trailingIcon = { if (words) Icon(Icons.Default.Check, contentDescription = null) },
+            trailingIcon = { if (words) Icon(Papicons.Check, contentDescription = null) },
             onClick = {
                 words = !words
                 com.music.spotui.data.preferences.setLyricsWordSync(context, words)
@@ -768,7 +764,7 @@ private fun LyricsMenu(
         // The lines in Latin letters, when the lyrics have them.
         if (canRomanize) DropdownMenuItem(
             text = { Text(stringResource(R.string.lyrics_romanization)) },
-            trailingIcon = { if (romanizing) Icon(Icons.Default.Check, contentDescription = null) },
+            trailingIcon = { if (romanizing) Icon(Papicons.Check, contentDescription = null) },
             onClick = { onDismiss(); onRomanize() },
         )
         // Pick lines of the song and send them as text.
@@ -783,7 +779,7 @@ private fun LyricsMenu(
                     Text(stringResource(R.string.lyrics_extra_summary), fontSize = 12.sp, color = Color.Gray)
                 }
             },
-            trailingIcon = { if (extra) Icon(Icons.Default.Check, contentDescription = null) },
+            trailingIcon = { if (extra) Icon(Papicons.Check, contentDescription = null) },
             onClick = {
                 extra = !extra
                 setLyricsExtraSources(context, extra)
@@ -851,7 +847,7 @@ private fun LyricsControls(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(bottom = 10.dp)) {
             LyricsChip(stringResource(R.string.lbl_lyrics_share), painterResource(R.drawable.ic_share), false, false, palette, onShare)
             if (showTranslate) LyricsChip(stringResource(R.string.lbl_lyrics_translate_chip), painterResource(R.drawable.ic_translate_lyrics), translationActive, translating, palette, onTranslate)
-            if (showRomanize) LyricsChip(stringResource(R.string.lyrics_romanize), rememberVectorPainter(Icons.Rounded.Abc), romanizationActive, false, palette, onRomanize)
+            if (showRomanize) LyricsChip(stringResource(R.string.lyrics_romanize), rememberVectorPainter(Papicons.Font), romanizationActive, false, palette, onRomanize)
         }
         LyricsSeekBar(
             progress = { if (durationMs > 0) (position().toFloat() / durationMs).coerceIn(0f, 1f) else 0f },

@@ -1,15 +1,13 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppDestructive
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
 
-import androidx.compose.material.icons.outlined.Folder
-import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.DriveFileMove
 import androidx.compose.material.icons.outlined.PushPin
-import androidx.compose.material.icons.outlined.RemoveCircleOutline
 import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -34,18 +32,9 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
-import androidx.compose.material.icons.automirrored.outlined.QueueMusic
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.CreateNewFolder
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Edit
-import androidx.compose.material.icons.outlined.Group
-import androidx.compose.material.icons.outlined.Link
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.PhoneAndroid
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -178,9 +167,9 @@ fun LibraryCreateSheet(navController: NavController, onDismiss: () -> Unit, onLi
         else -> com.music.spotui.ui.components.LookSheet(onDismissRequest = onDismiss, containerColor = SheetColor) {
             Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
                 SheetRow(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.lbl_playlist)) { asking = "playlist" }
-                SheetRow(Icons.Outlined.Group, stringResource(R.string.blend_title), stringResource(R.string.blend_detail)) { asking = "blend" }
+                SheetRow(Papicons.Users, stringResource(R.string.blend_title), stringResource(R.string.blend_detail)) { asking = "blend" }
                 SheetRow(Icons.Outlined.CreateNewFolder, stringResource(R.string.lbl_folder)) { asking = "folder" }
-                SheetRow(Icons.Outlined.PhoneAndroid, stringResource(R.string.local_playlist_new), stringResource(R.string.local_add_note)) { asking = "local" }
+                SheetRow(Papicons.Phone, stringResource(R.string.local_playlist_new), stringResource(R.string.local_add_note)) { asking = "local" }
             }
         }
     }
@@ -227,7 +216,7 @@ private fun BlendSheet(navController: NavController, onDismiss: () -> Unit) {
                 modifier = Modifier.padding(20.dp, 0.dp, 20.dp, 8.dp))
             if (busy) Text(stringResource(R.string.blend_working), color = AppMuted, fontSize = 14.sp, modifier = Modifier.padding(20.dp, 12.dp))
             else {
-                SheetRow(Icons.Outlined.Share, stringResource(R.string.blend_invite)) {
+                SheetRow(Papicons.ExternalLink, stringResource(R.string.blend_invite)) {
                     busy = true
                     scope.launch {
                         val link = runCatching { blends.invite().link }.getOrNull()
@@ -239,7 +228,7 @@ private fun BlendSheet(navController: NavController, onDismiss: () -> Unit) {
                         onDismiss()
                     }
                 }
-                SheetRow(Icons.Outlined.Link, stringResource(R.string.blend_join)) { joining = true }
+                SheetRow(Papicons.Link, stringResource(R.string.blend_join)) { joining = true }
             }
         }
     }
@@ -254,7 +243,7 @@ private fun PageHeader(title: String, subtitle: String?, navController: NavContr
         Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(44.dp).clip(CircleShape).pressable { navController.navigateUp() },
-        ) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText) }
+        ) { Icon(Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText) }
         Column(Modifier.weight(1f).padding(start = 4.dp)) {
             Text(title, color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) Text(subtitle, color = AppMuted, fontSize = 13.sp)
@@ -262,7 +251,7 @@ private fun PageHeader(title: String, subtitle: String?, navController: NavContr
         if (onMenu != null) Box(
             contentAlignment = Alignment.Center,
             modifier = Modifier.size(44.dp).clip(CircleShape).pressable { onMenu() },
-        ) { Icon(Icons.Default.MoreVert, stringResource(R.string.lbl_more), tint = AppText) }
+        ) { Icon(Papicons.DotsVertical, stringResource(R.string.lbl_more), tint = AppText) }
     }
 }
 
@@ -293,8 +282,8 @@ fun FolderScreen(navController: NavController, uri: String, initialName: String)
     if (menu) com.music.spotui.ui.components.LookSheet(onDismissRequest = { menu = false }, containerColor = SheetColor) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
             SheetRow(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.lbl_new_playlist)) { menu = false; newPlaylist = true }
-            SheetRow(Icons.Outlined.Edit, stringResource(R.string.lbl_folder_rename)) { menu = false; renaming = true }
-            SheetRow(Icons.Outlined.Delete, stringResource(R.string.folder_delete)) { menu = false; deletingFolder = true }
+            SheetRow(Papicons.Pen, stringResource(R.string.lbl_folder_rename)) { menu = false; renaming = true }
+            SheetRow(Papicons.Trash, stringResource(R.string.folder_delete)) { menu = false; deletingFolder = true }
         }
     }
     if (deletingFolder) androidx.compose.material3.AlertDialog(
@@ -387,8 +376,8 @@ fun LocalPlaylistScreen(navController: NavController, id: String) {
     }
     if (menu) com.music.spotui.ui.components.LookSheet(onDismissRequest = { menu = false }, containerColor = SheetColor) {
         Column(Modifier.navigationBarsPadding().padding(bottom = 12.dp)) {
-            SheetRow(Icons.Outlined.Edit, stringResource(R.string.local_rename)) { menu = false; renaming = true }
-            SheetRow(Icons.Outlined.Delete, stringResource(R.string.local_delete_playlist)) {
+            SheetRow(Papicons.Pen, stringResource(R.string.local_rename)) { menu = false; renaming = true }
+            SheetRow(Papicons.Trash, stringResource(R.string.local_delete_playlist)) {
                 menu = false
                 navController.navigateUp()
                 LocalPlaylists.delete(id)
@@ -536,7 +525,7 @@ fun LibraryItemSheet(entry: LibraryEntry, onDismiss: () -> Unit, onChanged: () -
                     SheetRow(Icons.AutoMirrored.Outlined.PlaylistPlay, stringResource(R.string.lbl_play_next)) {
                         com.music.spotui.di.CollectionQueue.queue(entry.uri, next = true); onDismiss()
                     }
-                    SheetRow(Icons.AutoMirrored.Outlined.QueueMusic, stringResource(R.string.lbl_queue_add)) {
+                    SheetRow(Papicons.Playlist, stringResource(R.string.lbl_queue_add)) {
                         com.music.spotui.di.CollectionQueue.queue(entry.uri, next = false); onDismiss()
                     }
                 }
@@ -547,11 +536,11 @@ fun LibraryItemSheet(entry: LibraryEntry, onDismiss: () -> Unit, onChanged: () -
                 // A saved playlist or album: all its songs into another playlist of yours.
                 if (entry.uri.startsWith("spotify:playlist:") || entry.uri.startsWith("spotify:album:"))
                     SheetRow(Icons.AutoMirrored.Filled.PlaylistAdd, stringResource(R.string.lbl_add_to_playlist)) { merging = true }
-                if (entry.isFolder) SheetRow(Icons.Outlined.Delete, stringResource(R.string.folder_delete)) { deleting = true }
+                if (entry.isFolder) SheetRow(Papicons.Trash, stringResource(R.string.folder_delete)) { deleting = true }
                 // Someone else's playlist, an album, an artist or a show: out of the library from here,
                 // without opening it and relying on its heart (reported: a playlist listed with an
                 // empty heart could not be taken out).
-                if (removable(entry)) SheetRow(Icons.Outlined.RemoveCircleOutline, stringResource(R.string.whats_new_remove_library)) {
+                if (removable(entry)) SheetRow(Papicons.Minus, stringResource(R.string.whats_new_remove_library)) {
                     com.music.spotui.di.SongPlayer.setSaved(entry.uri, false); onDismiss()
                 }
             } else {
@@ -559,9 +548,9 @@ fun LibraryItemSheet(entry: LibraryEntry, onDismiss: () -> Unit, onChanged: () -
                     value = runCatching { api.library.items(folderUri = null, limit = 200).items.filter { it.kind == app.myspoti.api.MediaKind.FOLDER && it.uri != entry.uri } }
                         .getOrDefault(emptyList())
                 }
-                SheetRow(Icons.Outlined.Home, stringResource(R.string.library_top_level)) { act(LibraryEdits.Move(entry, null)) { api.library.moveToFolder(entry.uri, null) } }
+                SheetRow(Papicons.Home, stringResource(R.string.library_top_level)) { act(LibraryEdits.Move(entry, null)) { api.library.moveToFolder(entry.uri, null) } }
                 folders?.forEach { f ->
-                    SheetRow(Icons.Outlined.Folder, f.name) { act(LibraryEdits.Move(entry, f.uri)) { api.library.moveToFolder(entry.uri, f.uri) } }
+                    SheetRow(Papicons.Folder, f.name) { act(LibraryEdits.Move(entry, f.uri)) { api.library.moveToFolder(entry.uri, f.uri) } }
                 }
             }
         }

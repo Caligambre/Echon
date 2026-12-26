@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.shell
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.ScrollState
@@ -26,8 +27,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowLeft
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.animation.core.animateDpAsState
@@ -135,7 +134,7 @@ fun immersiveTopContentPadding(): Dp = immersiveTopBarHeight() + ImmersiveTopBar
  *         ...
  *     }
  *     ImmersiveTopBar("Library", list, onBack = { nav.popBackStack() }) {
- *         ImmersiveBarAction(Icons.Rounded.Add, "Add", onClick = ::add)
+ *         ImmersiveBarAction(Papicons.Add, "Add", onClick = ::add)
  *     }
  * }
  * ```
@@ -186,7 +185,7 @@ fun ImmersiveTopBar(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                Icons.AutoMirrored.Rounded.KeyboardArrowLeft,
+                                Papicons.ChevronLeft,
                                 contentDescription = stringResource(R.string.immersive_shell_back),
                                 tint = Immersive.Text,
                                 modifier = Modifier.size(controlSize * 0.64f),

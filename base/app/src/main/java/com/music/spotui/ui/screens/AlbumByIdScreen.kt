@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.AppText
 
 import app.myspoti.engine.R
@@ -18,8 +19,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
@@ -47,7 +46,7 @@ fun AlbumByIdScreen(navController: NavController, name: String, artist: String, 
         albumId != null -> ContextScreen(navController, type = "album", id = albumId)
         failed -> Column(Modifier.fillMaxSize().statusBarsPadding()) {
             Icon(
-                Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.lbl_back), tint = AppText,
+                Papicons.ArrowLeft, stringResource(R.string.lbl_back), tint = AppText,
                 modifier = Modifier.pressable(0.96f) { navController.navigateUp() }.padding(16.dp).size(26.dp),
             )
             ErrorRetry(stringResource(R.string.album_not_found)) { failed = false; attempt++ }

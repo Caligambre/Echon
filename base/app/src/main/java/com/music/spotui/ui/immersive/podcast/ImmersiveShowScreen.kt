@@ -1,5 +1,6 @@
 package com.music.spotui.ui.immersive.podcast
 
+import com.music.spotui.ui.icons.Papicons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,10 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Podcasts
-import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material.icons.rounded.SwapVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -279,7 +277,7 @@ private fun ShowHeader(
             val rating = show?.rating ?: 0.0
             if (rating > 0.0) {
                 Row(Modifier.padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Icons.Rounded.Star, contentDescription = null, tint = Immersive.TextSecondary, modifier = Modifier.size(16.dp))
+                    Icon(Papicons.Star, contentDescription = null, tint = Immersive.TextSecondary, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(4.dp))
                     Text(String.format(java.util.Locale.getDefault(), "%.1f", rating), style = Immersive.Subhead)
                 }
@@ -287,7 +285,7 @@ private fun ShowHeader(
             Spacer(Modifier.height(16.dp))
             ImmersiveButton(
                 text = stringResource(if (following) R.string.show_following else R.string.show_follow),
-                icon = if (following) Icons.Rounded.Check else Icons.Rounded.Add,
+                icon = if (following) Papicons.Check else Papicons.Add,
                 filled = !following,
                 modifier = Modifier.widthIn(min = 170.dp),
                 onClick = { onFollow(!following) },

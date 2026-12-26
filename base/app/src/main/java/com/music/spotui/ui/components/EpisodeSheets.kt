@@ -1,5 +1,6 @@
 package com.music.spotui.ui.components
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 
@@ -22,16 +23,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.outlined.Add
-import androidx.compose.material.icons.outlined.ArrowCircleDown
-import androidx.compose.material.icons.outlined.DeleteOutline
-import androidx.compose.material.icons.outlined.Done
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PlaylistAdd
-import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Undo
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -92,7 +84,7 @@ fun EpisodeDownloadButton(song: SongsModel, size: Dp = 26.dp) {
         },
     ) {
         when (status) {
-            null -> Icon(Icons.Outlined.Download, stringResource(R.string.episode_download), tint = AppText.copy(alpha = 0.85f), modifier = Modifier.size(size))
+            null -> Icon(Papicons.Download, stringResource(R.string.episode_download), tint = AppText.copy(alpha = 0.85f), modifier = Modifier.size(size))
             else -> DownloadBadge(status, size = size)
         }
     }
@@ -130,29 +122,29 @@ fun EpisodeOptionsSheet(
                     Text(song.singer, color = AppText.copy(alpha = 0.65f), fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
-            SheetAction(Icons.Outlined.Share, stringResource(R.string.a11y_share)) {
+            SheetAction(Papicons.ExternalLink, stringResource(R.string.a11y_share)) {
                 onDismiss()
                 shareEpisode(context, song)
             }
             SheetAction(
-                if (saved) Icons.Default.Check else Icons.Outlined.Add,
+                if (saved) Papicons.Check else Papicons.Add,
                 stringResource(if (saved) R.string.episode_unsave else R.string.episode_save),
             ) {
                 SongPlayer.setSaved(song.spotifyUri, !saved)
                 onDismiss()
             }
             when {
-                status == OfflineStatus.Done -> SheetAction(Icons.Outlined.DeleteOutline, stringResource(R.string.episode_download_remove)) {
+                status == OfflineStatus.Done -> SheetAction(Papicons.Trash, stringResource(R.string.episode_download_remove)) {
                     key?.let { PodcastDownloader.remove(it) }
                     Toast.makeText(context, context.getString(R.string.lbl_download_removed), Toast.LENGTH_SHORT).show()
                     onDismiss()
                 }
                 status == OfflineStatus.Queued || status is OfflineStatus.Downloading ->
-                    SheetAction(Icons.Outlined.ArrowCircleDown, stringResource(R.string.download_cancel)) {
+                    SheetAction(Papicons.Download, stringResource(R.string.download_cancel)) {
                         key?.let { PodcastDownloader.cancel(it) }
                         onDismiss()
                     }
-                else -> SheetAction(Icons.Outlined.ArrowCircleDown, stringResource(R.string.episode_download)) {
+                else -> SheetAction(Papicons.Download, stringResource(R.string.episode_download)) {
                     PodcastDownloader.enqueue(song)
                     onDismiss()
                 }
@@ -165,7 +157,7 @@ fun EpisodeOptionsSheet(
                     onDismiss()
                 }
             } else {
-                SheetAction(Icons.Outlined.Done, stringResource(R.string.episode_mark_played)) {
+                SheetAction(Papicons.Check, stringResource(R.string.episode_mark_played)) {
                     onMarkFinished(true)
                     Toast.makeText(context, context.getString(R.string.episode_marked_played), Toast.LENGTH_SHORT).show()
                     onDismiss()
@@ -175,11 +167,11 @@ fun EpisodeOptionsSheet(
                 SongPlayer.addEpisodeToQueue(song.url)
                 onDismiss()
             }
-            SheetAction(Icons.Default.PlayArrow, stringResource(R.string.episode_play)) {
+            SheetAction(Papicons.Play, stringResource(R.string.episode_play)) {
                 onDismiss()
                 onPlay()
             }
-            if (onOpen != null) SheetAction(Icons.Outlined.Info, stringResource(R.string.episode_open)) {
+            if (onOpen != null) SheetAction(Papicons.Info, stringResource(R.string.episode_open)) {
                 onDismiss()
                 onOpen()
             }

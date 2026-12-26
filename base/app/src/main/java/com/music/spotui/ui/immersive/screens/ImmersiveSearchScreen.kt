@@ -5,6 +5,7 @@
  */
 package com.music.spotui.ui.immersive.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.cappedPageWidth
 import com.music.spotui.ui.immersive.shell.immersiveHazeSource
 import com.music.spotui.ui.immersive.shell.immersiveChromeScroll
@@ -31,9 +32,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Mic
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -360,7 +358,7 @@ private fun LazyListScope.recentSearches(
             onClick = { onOpen(item) },
             trailing = {
                 Icon(
-                    imageVector = Icons.Rounded.Close,
+                    imageVector = Papicons.Cross,
                     contentDescription = stringResource(R.string.lbl_remove),
                     tint = Immersive.TextSecondary,
                     modifier = Modifier
@@ -407,7 +405,7 @@ private fun SuggestionRow(term: String, onClick: () -> Unit) {
             .padding(horizontal = Immersive.Gutter, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Rounded.Search, contentDescription = null, tint = Immersive.TextSecondary, modifier = Modifier.size(22.dp))
+        Icon(Papicons.Search, contentDescription = null, tint = Immersive.TextSecondary, modifier = Modifier.size(22.dp))
         Spacer(Modifier.width(16.dp))
         Text(text = term, style = Immersive.Body, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
@@ -645,7 +643,7 @@ private fun TopResultCard(song: SongsModel, onPlay: () -> Unit, onMore: () -> Un
             ImmersiveButton(
                 text = stringResource(R.string.immersive_shell_play),
                 onClick = onPlay,
-                icon = Icons.Rounded.PlayArrow,
+                icon = Papicons.Play,
             )
         }
     }

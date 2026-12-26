@@ -1,6 +1,5 @@
 package com.music.spotui.ui.components
 
-import androidx.compose.material.icons.outlined.ContentCopy
 import android.os.Handler
 import android.os.Looper
 import android.widget.Toast
@@ -12,8 +11,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
@@ -25,9 +22,6 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.QrCode2
 import com.music.spotui.ui.icons.Papicons
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
@@ -194,7 +188,7 @@ fun AlbumOptionsSheet(albumUri: String, name: String, known: com.music.spotui.da
             QueueListRows(albumUri, known, onDismiss)
             // Liked Songs has no playlist to copy from: only the albums.
             if (albumUri.startsWith("spotify:album:")) OptionRow(Papicons.Add, stringResource(R.string.lbl_add_to_playlist)) { adding = true }
-            if (albumUri.startsWith("spotify:album:")) OptionRow(Icons.Outlined.QrCode2, stringResource(R.string.lbl_share)) {
+            if (albumUri.startsWith("spotify:album:")) OptionRow(Papicons.QrCode, stringResource(R.string.lbl_share)) {
                 ShareItem.show(ShareTarget(albumUri, name, known?.ownerName.orEmpty(), known?.coverUri.orEmpty())); onDismiss()
             }
         }
@@ -213,10 +207,10 @@ internal fun LikedPickRow(name: String, onClick: () -> Unit) {
             modifier = Modifier.size(48.dp).clip(RoundedCornerShape(4.dp))
                 .background(androidx.compose.ui.graphics.Brush.linearGradient(listOf(Color(0xFF4A39EA), Color(0xFF868AE1)))),
         ) {
-            Icon(Icons.Default.Favorite, contentDescription = null, tint = AppText, modifier = Modifier.size(20.dp))
+            Icon(Papicons.Heart, contentDescription = null, tint = AppText, modifier = Modifier.size(20.dp))
         }
         Text(name, color = AppText, fontSize = 15.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f).padding(start = 14.dp))
-        Icon(Icons.Default.Add, contentDescription = null, tint = AppMuted, modifier = Modifier.size(22.dp))
+        Icon(Papicons.Add, contentDescription = null, tint = AppMuted, modifier = Modifier.size(22.dp))
     }
 }

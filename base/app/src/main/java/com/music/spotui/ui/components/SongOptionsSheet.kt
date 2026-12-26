@@ -1,6 +1,6 @@
 package com.music.spotui.ui.components
 
-import androidx.compose.material.icons.outlined.ContentCopy
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.theme.tone
 import com.music.spotui.ui.theme.AppText
 import com.music.spotui.ui.theme.AppMuted
@@ -30,19 +30,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
-import androidx.compose.material.icons.automirrored.filled.QueueMusic
 import androidx.compose.material.icons.filled.Album
-import androidx.compose.material.icons.filled.Bedtime
-import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.outlined.AddCircleOutline
-import androidx.compose.material.icons.outlined.ArrowCircleDown
-import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Radio
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Bookmark
-import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Analytics
 import androidx.compose.material.icons.outlined.Speed
 import androidx.compose.material.icons.outlined.GraphicEq
@@ -176,7 +165,7 @@ fun SongOptionsSheet(
             Spacer(Modifier.height(8.dp))
 
             MenuRow(
-                icon = if (liked) null else Icons.Outlined.AddCircleOutline,
+                icon = if (liked) null else Papicons.Plus,
                 label = stringResource(if (liked) R.string.lbl_liked_songs else R.string.lbl_like_add),
                 enabled = hasId,
                 leading = if (liked) ({ LikedBadge() }) else null,
@@ -191,7 +180,7 @@ fun SongOptionsSheet(
             // Only where a playlist is on screen (A11): the row disappears at once, the
             // screen tells the user and offers Undo.
             if (onRemoveFromPlaylist != null) {
-                MenuRow(Icons.Outlined.Delete, stringResource(R.string.context_menu_remove_from_playlist), enabled = hasId) {
+                MenuRow(Papicons.Trash, stringResource(R.string.context_menu_remove_from_playlist), enabled = hasId) {
                     onDismiss()
                     onRemoveFromPlaylist()
                 }
@@ -201,12 +190,12 @@ fun SongOptionsSheet(
                     SongQueue.add(context, song, next = true)
                     onDismiss()
                 }
-                MenuRow(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.lbl_queue_add), enabled = SongQueue.canQueue(song)) {
+                MenuRow(Papicons.Playlist, stringResource(R.string.lbl_queue_add), enabled = SongQueue.canQueue(song)) {
                     SongQueue.add(context, song)
                     onDismiss()
                 }
             } else if (onOpenQueue != null) {
-                MenuRow(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.lbl_open_queue), enabled = !isRadio) {
+                MenuRow(Papicons.Playlist, stringResource(R.string.lbl_open_queue), enabled = !isRadio) {
                     onDismiss()
                     onOpenQueue()
                 }
@@ -237,7 +226,7 @@ fun SongOptionsSheet(
                 // Enabled for episodes too: refused ones keep the error badge, and a tap tries
                 // again (the audio URL is resolved at that moment, so a retry can succeed).
                 else -> MenuRow(
-                    Icons.Outlined.ArrowCircleDown, stringResource(R.string.lbl_download),
+                    Papicons.Download, stringResource(R.string.lbl_download),
                     enabled = downloadKey.isNotBlank(),
                     leading = if (offline != null) ({ DownloadBadge(offline, size = 22.dp) }) else null,
                 ) {
@@ -262,11 +251,11 @@ fun SongOptionsSheet(
                 onDismiss()
                 navController.navigate(albumRoute(song.album, song.singer, song.albumId))
             }
-            MenuRow(Icons.Outlined.Person, stringResource(R.string.lbl_open_artist), enabled = !isRadio && song.singer.isNotBlank()) {
+            MenuRow(Papicons.User, stringResource(R.string.lbl_open_artist), enabled = !isRadio && song.singer.isNotBlank()) {
                 onDismiss()
                 playerViewModel.goToArtist(song.spotifyTrackId, song.singer) { route -> navController.navigate(route) }
             }
-            MenuRow(Icons.Outlined.Info, stringResource(R.string.track_credits), enabled = hasId) { showCredits = true }
+            MenuRow(Papicons.Info, stringResource(R.string.track_credits), enabled = hasId) { showCredits = true }
             // "Not interested": kept on this phone only; the song leaves the queue and lists skip it.
             if (hasId && episodeKey == null) {
                 val hidden = com.music.spotui.data.preferences.HiddenSongs.isHidden(song.spotifyTrackId)
@@ -280,7 +269,7 @@ fun SongOptionsSheet(
             val excluded by androidx.compose.runtime.produceState<Boolean?>(null, trackUri) {
                 value = if (!hasId) null else runCatching { app.myspoti.host.android.MyspotiRuntime.api.extras.isExcludedFromTaste(listOf(trackUri)).single() }.getOrNull()
             }
-            MenuRow(Icons.Outlined.Block, stringResource(if (excluded == true) R.string.include_taste else R.string.exclude_taste), enabled = hasId && excluded != null) {
+            MenuRow(Papicons.CrossCircle, stringResource(if (excluded == true) R.string.include_taste else R.string.exclude_taste), enabled = hasId && excluded != null) {
                 val exclude = excluded != true
                 app.myspoti.host.android.MyspotiRuntime.scope.launch {
                     runCatching { app.myspoti.host.android.MyspotiRuntime.api.extras.setExcludedFromTaste(trackUri, exclude) }
@@ -297,7 +286,7 @@ fun SongOptionsSheet(
                     artist to api.extras.isArtistBanned(listOf(artist)).single()
                 }.getOrNull()
             }
-            MenuRow(Icons.Outlined.Block, stringResource(if (artistBan?.second == true) R.string.artist_unban else R.string.artist_ban),
+            MenuRow(Papicons.CrossCircle, stringResource(if (artistBan?.second == true) R.string.artist_unban else R.string.artist_ban),
                 enabled = artistBan != null) {
                 val (artist, banned) = artistBan ?: return@MenuRow
                 app.myspoti.host.android.MyspotiRuntime.scope.launch {
@@ -313,7 +302,7 @@ fun SongOptionsSheet(
                 val saved by androidx.compose.runtime.produceState<Boolean?>(null, episodeUri) {
                     value = runCatching { app.myspoti.host.android.MyspotiRuntime.api.library.contains(listOf(episodeUri)).single() }.getOrNull()
                 }
-                MenuRow(Icons.Outlined.Bookmark, stringResource(if (saved == true) R.string.episode_unsave else R.string.episode_save), enabled = saved != null) {
+                MenuRow(Papicons.Bookmark, stringResource(if (saved == true) R.string.episode_unsave else R.string.episode_save), enabled = saved != null) {
                     val save = saved != true
                     app.myspoti.host.android.MyspotiRuntime.scope.launch {
                         runCatching { app.myspoti.host.android.MyspotiRuntime.api.podcasts.setEpisodeSaved(episodeUri, save) }
@@ -332,7 +321,7 @@ fun SongOptionsSheet(
                     navController.navigate(com.music.spotui.ui.navigation.Routes.Equalizer.route)
                 }
             }
-            MenuRow(Icons.Outlined.Share, stringResource(R.string.lbl_share), enabled = hasId || isRadio) {
+            MenuRow(Papicons.ExternalLink, stringResource(R.string.lbl_share), enabled = hasId || isRadio) {
                 if (isRadio) com.music.spotui.radio.RadioPlayer.share(context)
                 else ShareItem.show(ShareTarget("spotify:track:${song.spotifyTrackId}", song.title, song.singer, song.coverUri))
                 onDismiss()
@@ -340,7 +329,7 @@ fun SongOptionsSheet(
             if (nowPlaying) {
                 val active = SongPlayer.sleepEndsAt.value != null
                 MenuRow(
-                    Icons.Default.Bedtime,
+                    Papicons.Moon,
                     stringResource(R.string.lbl_sleep_timer),
                     tint = if (active) MenuGreen else MenuIconColor,
                 ) { showSleep = true }
@@ -365,7 +354,7 @@ private fun LikedBadge() {
         contentAlignment = Alignment.Center,
         modifier = Modifier.size(24.dp).clip(CircleShape).background(MenuGreen),
     ) {
-        Icon(Icons.Default.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
+        Icon(Papicons.Check, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
     }
 }
 

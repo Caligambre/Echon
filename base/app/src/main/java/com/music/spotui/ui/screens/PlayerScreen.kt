@@ -1,5 +1,6 @@
 package com.music.spotui.ui.screens
 
+import com.music.spotui.ui.icons.Papicons
 import com.music.spotui.ui.components.mixBeat
 import com.music.spotui.ui.components.mixSqueeze
 import com.music.spotui.ui.components.mixWave
@@ -20,7 +21,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.combinedClickable
-import androidx.compose.material.icons.outlined.AddCircleOutline
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.ColumnScope
@@ -45,9 +45,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -987,7 +984,7 @@ fun PlayerTopBar(
             )
         }
         Icon(
-            imageVector = Icons.Default.MoreVert,
+            imageVector = Papicons.DotsVertical,
             tint = Color.White,
             modifier = Modifier
                 .size(com.music.spotui.ui.components.MinTouch)
@@ -1623,7 +1620,7 @@ fun AddButton(song: () -> SongsModel, liked: Boolean, size: androidx.compose.ui.
     )
     if (SmartShuffle.isRecommendation(current.spotifyTrackId)) {
         Icon(
-            Icons.Outlined.AddCircleOutline,
+            Papicons.Plus,
             contentDescription = stringResource(R.string.smart_shuffle_add),
             tint = Color.White,
             modifier = Modifier.size(maxOf(size, touch)).clickable(
