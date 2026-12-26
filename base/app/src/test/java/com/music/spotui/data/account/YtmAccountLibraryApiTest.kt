@@ -159,12 +159,13 @@ class YtmAccountLibraryApiTest {
         val reads = fake.playlistReads
         assertTrue(api.library.items(filter = LibraryFilter.ALBUMS).items.isEmpty())
         assertTrue(api.library.items(folderUri = "spotify:user:u:folder:f").items.isEmpty())
+        assertEquals(reads, fake.playlistReads)
         val empty = api.library.items(offset = 5, limit = 0)
         assertTrue(empty.items.isEmpty())
         assertEquals(5, empty.offset)
         assertEquals(2, empty.total)
         assertNull(empty.nextOffset)
-        assertEquals(reads, fake.playlistReads)
+        assertEquals(reads + 1, fake.playlistReads)
     }
 
     @Test fun `playlist lookup, rows, editable and mine follow the account`() = runTest {
