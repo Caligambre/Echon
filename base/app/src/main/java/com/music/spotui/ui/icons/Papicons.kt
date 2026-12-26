@@ -27,8 +27,7 @@
 package com.music.spotui.ui.icons
 
 import androidx.compose.ui.graphics.ImageVector
-import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
-import androidx.compose.ui.graphics.path.PathBuilders
+import androidx.compose.ui.graphics.vector.PathBuilder
 import androidx.compose.ui.unit.dp
 
 /**
@@ -54,7 +53,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             moveTo(9.77051f, 4.4777f)
             cubicTo(10.9622f, 3.15367f, 13.0378f, 3.15367f, 14.2295f, 4.4777f)
             lineTo(18.7354f, 9.48356f)
@@ -84,7 +83,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             // Outer circle
             moveTo(10f, 3f)
             cubicTo(13.866f, 3f, 17f, 6.13401f, 17f, 10f)
@@ -114,7 +113,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             // Top rectangle
             moveTo(15.7998f, 4f)
             cubicTo(18.2511f, 4f, 19.4768f, 4.00025f, 20.2383f, 4.95215f)
@@ -147,7 +146,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             moveTo(7.5f, 3f)
             cubicTo(9.9f, 3f, 10.5f, 3.8f, 10.5f, 6.2f)
             lineTo(10.5f, 17.8f)
@@ -174,7 +173,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             // Rounded square outline
             moveTo(12f, 2.99957f)
             cubicTo(12.5686f, 2.99965f, 13.111f, 3.21104f, 13.4853f, 3.58584f)
@@ -226,7 +225,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             // Arrow head and shaft
             moveTo(13.483f, 10.896f)
             lineTo(13.711f, 6.237f)
@@ -272,7 +271,7 @@ object Papicons {
         defaultHeight = Viewport.dp,
         viewportWidth = Viewport,
         viewportHeight = Viewport,
-        path = PathBuilders.buildPath {
+        path = PathBuilder().buildPath {
             moveTo(12f, 17f)
             lineTo(12f, 17f)
             cubicTo(14.4721f, 17f, 15.2628f, 17.0428f, 16.4287f, 17.085f)
