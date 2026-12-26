@@ -41,7 +41,7 @@ import com.music.spotui.data.api.SupportReminder
 import com.music.spotui.ui.theme.AppAccent
 
 const val DISCORD_URL = "https://discord.gg/jXKnGVFnGS"
-private val repo get() = BuildConfig.UPDATE_REPO.ifBlank { "kota-zo/myspoti" }
+private val repo get() = BuildConfig.UPDATE_REPO.ifBlank { "Caligambre/Echon" }
 
 private fun openUrl(context: Context, url: String) {
     runCatching {
@@ -68,7 +68,7 @@ fun AboutSheet(onDismiss: () -> Unit) {
                     modifier = Modifier.size(56.dp).clip(RoundedCornerShape(14.dp)).background(tone(0xFF121212)),
                 )
                 Column(Modifier.padding(start = 14.dp)) {
-                    Text("Myspoti", color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
+                    Text("ECHON", color = AppText, fontSize = 20.sp, fontWeight = FontWeight.Bold)
                     Text("${stringResource(R.string.lbl_version)} ${BuildConfig.VERSION_NAME}",
                         color = AppMuted, fontSize = 13.sp)
                 }
@@ -101,7 +101,7 @@ fun GitHubSponsorButton(modifier: Modifier = Modifier, onClick: (() -> Unit)? = 
     ) { Text(stringResource(R.string.support_github_action), color = AppText, fontSize = 16.sp, fontWeight = FontWeight.Bold) }
 }
 
-/** "Support Myspoti" from the profile menu: Ko-fi or GitHub Sponsors, the user picks. */
+/** "Support ECHON" from the profile menu: Ko-fi or GitHub Sponsors, the user picks. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SupportSheet(onDismiss: () -> Unit) {

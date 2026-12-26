@@ -275,10 +275,14 @@ class ContextViewModel(
             // Fetched ahead (PagePrefetch) or opened before, on storage: shown whole at once.
             var fromDisk = false
             // A list downloaded as a whole opens offline: its kept page, the network refreshing it behind.
-            val offlineUri = when (type) { "album", "playlist" -> "spotify:$type:$id"; "liked" -> "spotify:collection:tracks"; else -> null }
+            val offlineUri = when (type) {
+                "album", "playlist" -> if (id.contains(':')) id else "spotify:$type:$id"
+                "liked" -> "spotify:collection:tracks"
+                else -> null
+            }
             if (_page.value !is Response.Success && offlineUri != null)
                 com.music.spotui.data.offline.OfflineCollections.offlinePage(offlineUri)?.let { fromDisk = true; _page.value = Response.Success(it) }
-            if (_page.value !is Response.Success && type == "playlist")
+            if (_page.value !is Response.Success && type == "playlist" && !id.contains(':'))
                 com.music.spotui.data.api.ScreenCache.page(id).read()?.let { fromDisk = true; _page.value = Response.Success(it) }
             val force = fresh.also { fresh = false }
             val flow = when (type) {
@@ -333,7 +337,7 @@ class ContextViewModel(
                     val p = r.data
                     // Its first songs are made ready, so a tap plays at once (an audio-source extension).
                     if (warmedFor != p.uri) { warmedFor = p.uri; viewModelScope.launch { runCatching { com.music.spotui.extensions.ExtensionAudio.warm(p.tracks) } } }
-                    if (type == "playlist" && p.complete) com.music.spotui.data.api.PagePrefetch.refreshed(id, p)
+                    if (type == "playlist" && p.complete && !id.contains(':')) com.music.spotui.data.api.PagePrefetch.refreshed(id, p)
                     // Picked while it was still loading: the queue the extensions play gets the rest.
                     if (p.complete) viewModelScope.launch { runCatching { com.music.spotui.extensions.ExtensionAudio.listGrew(p.uri, playedSort.apply(p.tracks)) } }
                     // Check saved state on the first page and again once complete.
@@ -372,8 +376,12 @@ class ContextViewModel(
         }
         // A11: Spotify refuses an edit to a list the user cannot change, so the entry is only
         // offered where it would work (own and collaborative playlists, as Spotify itself).
-        if (p.type == "playlist") editableContext.value = withContext(Dispatchers.IO) {
-            runCatching { EditablePlaylists.load().any { it.id == p.uri.substringAfterLast(':') } }.getOrDefault(false)
+        // A provider's own playlists (catalog uris) are read only here: never asked for edits.
+        if (p.type == "playlist") {
+            val catalog = com.music.spotui.data.catalog.CatalogRuntime.isCatalogUri(p.uri)
+            editableContext.value = if (catalog) false else withContext(Dispatchers.IO) {
+                runCatching { EditablePlaylists.load().any { it.id == p.uri.substringAfterLast(':') } }.getOrDefault(false)
+            }
         }
         if (p.type == "playlist" && !p.isBlend) members.value = withContext(Dispatchers.IO) {
             runCatching { MyspotiRuntime.api.playlists.members(p.uri) }.getOrDefault(emptyList())

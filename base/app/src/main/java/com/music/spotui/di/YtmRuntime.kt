@@ -48,29 +48,52 @@ object YtmRuntime {
 
     val chosen: Boolean get() = AccountProviderPref.id == AccountProviders.YTMUSIC
 
+    private val pageLoader by lazy {
+        YtmPageLoader(
+            account = { account },
+            scope = MyspotiRuntime.scope,
+            log = { line -> Logbook.log("ytmusic $line") },
+        )
+    }
+
     /**
      * Chosen: the session is read. The library and the metadata read YouTube Music's API on the
      * session's cookies, without the page; nothing ever plays in it. Not chosen: the page is freed.
      */
     fun startIfChosen() {
-        if (!chosen) { if (made) host.unload(); return }
+        if (!chosen) {
+            pageLoader.reset()
+            signedIn = false
+            if (made) host.unload()
+            return
+        }
         window?.get()?.let(host::attach)
         MyspotiRuntime.scope.launch {
             val ok = runCatching { account.refreshSignIn() }.getOrDefault(false)
+            if (!chosen) { signedIn = false; return@launch }
             signedIn = ok
             Logbook.log("ytmusic: ${if (ok) "signed in" else "not signed in"}")
+            if (ok) maybeLoadPage()
         }
+    }
+
+    /** The page is loaded once the window is there and the account is signed in: its script gives the web app's info. */
+    private fun maybeLoadPage() {
+        if (!chosen || !signedIn || window?.get() == null) return
+        pageLoader.ensureLoaded()
     }
 
     /** The sign-in WebView came back to YouTube Music ([ok]: an account is signed in). */
     fun signInFinished(ok: Boolean) {
         Logbook.log("ytmusic: sign-in ${if (ok) "done" else "left signed out"}")
         host.flush()
+        pageLoader.reset()
         startIfChosen()
     }
 
     /** Signs out of YouTube Music on this phone: the session's cookies are deleted. */
     fun signOut() {
+        pageLoader.reset()
         MyspotiRuntime.scope.launch {
             runCatching { account.signOut() }
             signedIn = false
@@ -81,7 +104,10 @@ object YtmRuntime {
     /** The page kept in the activity's window, hidden (see [HiddenPageHost.attach]); only once it exists. */
     fun attach(container: ViewGroup) {
         window = java.lang.ref.WeakReference(container)
-        if (chosen) host.attach(container)
+        if (chosen) {
+            host.attach(container)
+            maybeLoadPage()
+        }
     }
 
     fun detach(container: ViewGroup) {

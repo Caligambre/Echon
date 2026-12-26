@@ -34,6 +34,7 @@ import com.music.spotui.data.local.LocalFileMatch
 import com.music.spotui.data.local.LocalMusic
 import com.music.spotui.di.Graph
 import com.music.spotui.di.SongPlayer
+import com.music.spotui.ui.navigation.pageIdOf
 import kotlinx.coroutines.async
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.coroutineScope
@@ -271,11 +272,13 @@ class Api constructor(
     private fun artistOf(a: Artist) = ArtistsModel(name = a.name, coverUri = cover(a.images), id = idOf(a.uri))
 
     private fun playlistEntry(p: Playlist) = LibraryEntry(
-        spotifyId = p.uri.substringAfterLast(':'),
+        spotifyId = pageIdOf(p.uri),
         name = p.name,
         subtitle = context.getString(R.string.lbl_playlist) + (p.owner?.let { " • $it" } ?: ""),
         coverUri = cover(p.images),
         isPlaylist = true,
+        uri = p.uri,
+        ownerUri = p.ownerUri.orEmpty(),
     )
 
     private fun homeItem(c: MediaCard): HomeItem? {
@@ -974,7 +977,7 @@ class Api constructor(
     suspend fun getPlaylistPage(playlistId: String, force: Boolean = false): Flow<Response<ContextPageModel>> = flow {
         emit(Response.Loading())
         if (!ready()) { emit(Response.Error(notSignedIn())); return@flow }
-        val uri = "spotify:playlist:$playlistId"
+        val uri = if (playlistId.contains(':')) playlistId else "spotify:playlist:$playlistId"
         val fresh = if (force) null else PlaylistFresh.get(uri)
         // The first songs are asked for together with the playlist's details, not after them.
         val flowScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.currentCoroutineContext())
@@ -1067,7 +1070,7 @@ class Api constructor(
             coverUri = "", isPlaylist = false, folderUri = item.uri, childCount = item.count ?: 0,
             uri = item.uri, pinned = item.pinned, addedAt = item.addedAt.orEmpty(),
         )
-        MediaKind.PLAYLIST -> LibraryEntry(item.uri.substringAfterLast(':'), item.name,
+        MediaKind.PLAYLIST -> LibraryEntry(pageIdOf(item.uri), item.name,
             context.getString(R.string.lbl_playlist) + (item.subtitle?.let { " • $it" } ?: ""), cover(item.images), isPlaylist = true,
             uri = item.uri, pinned = item.pinned, addedAt = item.addedAt.orEmpty(), ownerUri = item.ownerUri.orEmpty())
         MediaKind.ALBUM -> LibraryEntry(item.uri.substringAfterLast(':'), item.name,

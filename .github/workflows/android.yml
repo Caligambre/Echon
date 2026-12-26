@@ -110,7 +110,7 @@ jobs:
         run: |
           VERSION="${GITHUB_REF_NAME#v}"
           # One build, every APK (ABI splits), same versionCode, named by :app:collectApks:
-          # Orpheon-<version>-ARMv8.apk, -ARMv7.apk, -universal.apk, -TV.apk (betas: Orpheon-Beta-...).
+          # ECHON-<version>-ARMv8.apk, -ARMv7.apk, -universal.apk, -TV.apk (betas: ECHON-Beta-...).
           # The app's update check picks this phone's one (UpdateChecker.apkAsset).
           ./gradlew assembleRelease :app:collectApks \
             -PappVersionName="$VERSION" \

@@ -70,7 +70,7 @@ object PagePrefetch {
 
     /** A page just read whole from the network: its copy on storage, when it has one, follows. */
     fun refreshed(id: String, page: com.music.spotui.data.entity.ContextPageModel) {
-        if (!page.complete || page.tracks.size > MAX_TRACKS || ScreenCache.pageSavedAt(id) == null) return
+        if (id.contains(':') || !page.complete || page.tracks.size > MAX_TRACKS || ScreenCache.pageSavedAt(id) == null) return
         ScreenCache.page(id).write(page)
     }
 }
